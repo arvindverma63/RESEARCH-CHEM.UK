@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Retatrutide Pen Kit & Research Peptides UK | ResearchChem.uk')
+@section('title', 'Laboratory Research Compounds UK | Research-Chem.uk')
 @section('meta_description', 'Buy Retatrutide pen kits, peptide pens, and research-grade peptides in the UK. Bestselling Reta pen kits shipped next working day. Batch COA included.')
 
 @section('json_ld')
@@ -11,14 +11,20 @@
     {
       "@type": "WebSite",
       "@id": "{{ url('/') }}/#website",
-      "name": "ResearchChem.uk",
+      "name": "Research-Chem.uk",
       "url": "{{ url('/') }}"
     },
     {
-      "@type": ["Organization", "LocalBusiness"],
+      "@type": "OnlineStore",
       "@id": "{{ url('/') }}/#organization",
-      "name": "ResearchChem.uk",
+      "name": "Research-Chem.uk",
       "url": "{{ url('/') }}",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ asset('icons/icon-512.png') }}",
+        "width": 512,
+        "height": 512
+      },
       "email": "info@research-chem.uk",
       "telephone": "+447500769344",
       "address": {
@@ -29,13 +35,18 @@
         "addressCountry": "GB"
       },
       "areaServed": "GB",
+      "sameAs": [
+        "https://www.instagram.com/researchchem.uk/",
+        "https://www.facebook.com/researchchemcouk",
+        "https://x.com/researchchemuk2"
+      ],
       "description": "UK's premier supplier of laboratory grade research compounds including peptides, SARMs, and peptide pen kits."
     },
     {
       "@type": "WebPage",
       "@id": "{{ url('/') }}/#webpage",
       "url": "{{ url('/') }}",
-      "name": "ResearchChem.uk — UK Laboratory Grade Research Compounds",
+      "name": "Research-Chem.uk — UK Laboratory Grade Research Compounds",
       "isPartOf": {
         "@id": "{{ url('/') }}/#website"
       },
@@ -43,7 +54,7 @@
         "@id": "{{ url('/') }}/#organization"
       },
       "datePublished": "2026-08-01",
-      "dateModified": "2026-10-07"
+      "dateModified": "2026-11-18"
     }
   ]
 }
@@ -60,8 +71,11 @@
             <img src="/assets/images/hero-lab-bg-2.jpg"
                  alt=""
                  aria-hidden="true"
+                 width="1200"
+                 height="800"
                  class="w-full h-full object-cover object-center"
-                 loading="eager">
+                 loading="eager"
+                 fetchpriority="high">
             <div class="absolute inset-0"
                  style="background: linear-gradient(90deg, rgba(4, 72, 158, 0.94) 0%, rgba(8, 86, 172, 0.82) 50%, rgba(10, 92, 178, 0.55) 100%);"></div>
         </div>
@@ -126,6 +140,9 @@
                     @php
                         $icon = $catIcons[$catKey] ?? 'beaker';
                         $imgSrc = $cat['image'] ?? '/assets/images/category-peptides.jpg';
+                        // Intrinsic size for the width/height attributes; 4:3 if the file can't be read.
+                        $imgFile = public_path(ltrim((string) parse_url($imgSrc, PHP_URL_PATH), '/'));
+                        [$imgW, $imgH] = (is_file($imgFile) && ($imgDims = @getimagesize($imgFile))) ? [$imgDims[0], $imgDims[1]] : [720, 540];
                     @endphp
                     <div class="group flex flex-col overflow-hidden transition-all duration-300 hover:shadow-lg bg-white"
                          style="border: 1.5px solid #0052a3;">
@@ -134,8 +151,11 @@
                         <div class="relative h-44 overflow-hidden bg-slate-100">
                             <img src="{{ $imgSrc }}"
                                  alt="{{ $cat['full_title'] }}"
+                                 width="{{ $imgW }}"
+                                 height="{{ $imgH }}"
                                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                 loading="lazy">
+                                 loading="lazy"
+                                 decoding="async">
                         </div>
 
                         <!-- Card body -->

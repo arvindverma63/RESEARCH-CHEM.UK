@@ -103,6 +103,28 @@
                 <span>Products Catalog</span>
             </a>
 
+            <!-- Blog Posts -->
+            <a href="{{ route('admin.blog.index') }}"
+               class="flex items-center gap-3 px-3.5 py-2.5 rounded-md transition-colors {{ request()->routeIs('admin.blog.*') ? 'bg-[#0052a3] text-white shadow-sm' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                <span>Blog Posts</span>
+            </a>
+
+            <!-- Blog Comments -->
+            @php $pendingCommentsCount = \App\Models\BlogComment::where('is_approved', false)->count(); @endphp
+            <a href="{{ route('admin.blog-comments.index') }}"
+               class="flex items-center justify-between px-3.5 py-2.5 rounded-md transition-colors {{ request()->routeIs('admin.blog-comments.*') ? 'bg-[#0052a3] text-white shadow-sm' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+                <span class="flex items-center gap-3">
+                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                    <span>Comments</span>
+                </span>
+                @if($pendingCommentsCount > 0)
+                    <span class="bg-amber-400 text-amber-950 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full">
+                        {{ $pendingCommentsCount }}
+                    </span>
+                @endif
+            </a>
+
             <!-- Settings -->
             <a href="{{ route('admin.settings.index') }}"
                class="flex items-center gap-3 px-3.5 py-2.5 rounded-md transition-colors {{ request()->routeIs('admin.settings.*') ? 'bg-[#0052a3] text-white shadow-sm' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">

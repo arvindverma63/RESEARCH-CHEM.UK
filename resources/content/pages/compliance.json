@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "About & Compliance — ResearchChem.uk",
-    "description": "About ResearchChem.uk — our commitment to research-grade quality, regulatory compliance, and responsible supply of laboratory compounds in the United Kingdom."
+    "title": "About & Compliance — Research-Chem.uk",
+    "description": "About Research-Chem.uk — our commitment to research-grade quality, regulatory compliance, and responsible supply of laboratory compounds in the United Kingdom."
   },
   "hero": {
-    "eyebrow": "About ResearchChem.uk",
+    "eyebrow": "About Research-Chem.uk",
     "heading": "Research-Grade Quality. Uncompromising Standards.",
     "subheading": "We supply verified, high-purity research compounds exclusively to qualified laboratory professionals across the United Kingdom."
   },
@@ -26,7 +26,7 @@
       "id": "d1",
       "icon": "flask",
       "heading": "For Research Use Only",
-      "body": "All compounds, peptides, SARMs, and products sold by ResearchChem.uk are strictly intended for in-vitro laboratory research purposes only. They are not intended for human consumption, veterinary use, or any clinical application whatsoever."
+      "body": "All compounds, peptides, SARMs, and products sold by Research-Chem.uk are strictly intended for in-vitro laboratory research purposes only. They are not intended for human consumption, veterinary use, or any clinical application whatsoever."
     },
     {
       "id": "d2",
@@ -44,7 +44,7 @@
       "id": "d4",
       "icon": "law",
       "heading": "Buyer Responsibility & Legal Compliance",
-      "body": "It is the sole responsibility of the purchaser to ensure that the acquisition, possession, and use of any compound complies with all applicable laws and regulations in their jurisdiction. ResearchChem.uk accepts no liability for misuse, unlawful use, or any harm arising from improper handling of these compounds."
+      "body": "It is the sole responsibility of the purchaser to ensure that the acquisition, possession, and use of any compound complies with all applicable laws and regulations in their jurisdiction. Research-Chem.uk accepts no liability for misuse, unlawful use, or any harm arising from improper handling of these compounds."
     },
     {
       "id": "d5",
@@ -56,7 +56,7 @@
       "id": "d6",
       "icon": "globe",
       "heading": "Export & Import Restrictions",
-      "body": "ResearchChem.uk supplies within the United Kingdom only. Customers are responsible for ensuring that importation of any compound into their country is lawful. We do not accept liability for any customs seizure, legal action, or regulatory consequence arising from international orders."
+      "body": "Research-Chem.uk supplies within the United Kingdom only. Customers are responsible for ensuring that importation of any compound into their country is lawful. We do not accept liability for any customs seizure, legal action, or regulatory consequence arising from international orders."
     }
   ],
   "quality": {
@@ -99,7 +99,7 @@
     "body": [
       {
         "id": "l1",
-        "text": "ResearchChem.uk operates in full compliance with United Kingdom law. The sale of research chemicals for laboratory use is a lawful activity in the UK when conducted responsibly and with appropriate safeguards."
+        "text": "Research-Chem.uk operates in full compliance with United Kingdom law. The sale of research chemicals for laboratory use is a lawful activity in the UK when conducted responsibly and with appropriate safeguards."
       },
       {
         "id": "l2",
@@ -107,7 +107,7 @@
       },
       {
         "id": "l3",
-        "text": "ResearchChem.uk reserves the right to refuse any order at its sole discretion, including where there is reasonable suspicion of non-research intent."
+        "text": "Research-Chem.uk reserves the right to refuse any order at its sole discretion, including where there is reasonable suspicion of non-research intent."
       }
     ]
   },

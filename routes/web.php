@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\FaqController;
 use App\Http\Controllers\CoaController;
 use App\Http\Controllers\ComplianceController;
 use App\Http\Controllers\ContactController;
@@ -56,11 +58,17 @@ Route::get('/sarms-products', [ProductController::class, 'sarms'])->name('sarms'
 Route::get('/pen-kits', [ProductController::class, 'penKits'])->name('pen-kits');
 Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
 
+Route::get('/faq', [FaqController::class, 'index'])->name('faq');
 Route::get('/coa', [CoaController::class, 'index'])->name('coa');
 Route::get('/compliance', [ComplianceController::class, 'index'])->name('compliance');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::get('/contact/captcha', [ContactController::class, 'refreshCaptcha'])->name('contact.captcha');
 Route::post('/contact', [ContactController::class, 'submit'])->name('contact.submit');
+
+// Blog
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+Route::post('/blog/{slug}/comments', [App\Http\Controllers\BlogCommentController::class, 'store'])->name('blog.comments.store');
 
 Route::get('/cart', [CartController::class, 'index'])->name('cart');
 Route::get('/order-confirmation', [CartController::class, 'orderConfirmation'])->name('order-confirmation');
@@ -108,6 +116,13 @@ Route::prefix('admin')->group(function () {
             'as' => 'admin',
         ]);
 
+        // Blog Management
+        Route::resource('blog', App\Http\Controllers\Admin\BlogPostController::class, ['as' => 'admin']);
+        Route::patch('/blog/{blog}/toggle', [App\Http\Controllers\Admin\BlogPostController::class, 'togglePublish'])->name('admin.blog.toggle');
+        Route::get('/blog-comments', [App\Http\Controllers\Admin\BlogCommentController::class, 'index'])->name('admin.blog-comments.index');
+        Route::patch('/blog-comments/{comment}/approve', [App\Http\Controllers\Admin\BlogCommentController::class, 'approve'])->name('admin.blog-comments.approve');
+        Route::delete('/blog-comments/{comment}', [App\Http\Controllers\Admin\BlogCommentController::class, 'destroy'])->name('admin.blog-comments.destroy');
+
         // Settings & Credentials Management
         Route::get('/settings', [App\Http\Controllers\Admin\SettingController::class, 'index'])->name('admin.settings.index');
         Route::put('/settings/profile', [App\Http\Controllers\Admin\SettingController::class, 'updateProfile'])->name('admin.settings.profile');
@@ -117,6 +132,23 @@ Route::prefix('admin')->group(function () {
         Route::put('/settings/captcha', [App\Http\Controllers\Admin\SettingController::class, 'updateCaptcha'])->name('admin.settings.captcha');
     });
 });
+
+// Blog Cover Image Handler (bypasses Flysystem for shared-hosting compatibility)
+Route::get('/blog-cover/{path}', function ($path) {
+    // Sanitise — allow sub-paths like "blog/file.jpg" but block traversal
+    $path = ltrim(str_replace('..', '', $path), '/');
+    $locations = [
+        storage_path('app/public/blog/' . basename($path)),
+        storage_path('app/public/' . $path),
+        public_path('assets/images/uploads/' . basename($path)),
+    ];
+    foreach ($locations as $file) {
+        if (file_exists($file) && is_file($file)) {
+            return response()->file($file, ['Cache-Control' => 'public, max-age=86400']);
+        }
+    }
+    abort(404);
+})->where('path', '.*');
 
 // Uploaded Product Image Handler with Persistent Storage and Safe Fallback
 Route::get('/assets/images/uploads/{filename}', function ($filename) {

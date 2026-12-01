@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'About & Compliance — ResearchChem.uk')
-@section('meta_description', $content['meta']['description'] ?? 'About ResearchChem.uk — our commitment to research-grade quality, regulatory compliance, and responsible supply of laboratory compounds in the United Kingdom.')
+@section('title', 'About & Compliance — Research-Chem.uk')
+@section('meta_description', $content['meta']['description'] ?? 'About Research-Chem.uk — our commitment to research-grade quality, regulatory compliance, and responsible supply of laboratory compounds in the United Kingdom.')
 
 @section('content')
 <!-- Header Banner -->
@@ -14,7 +14,7 @@
         </nav>
 
         <span class="text-xs font-mono font-bold tracking-widest text-blue-200 uppercase mb-2 block">
-            {{ $content['hero']['eyebrow'] ?? 'About ResearchChem.uk' }}
+            {{ $content['hero']['eyebrow'] ?? 'About Research-Chem.uk' }}
         </span>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4" style="font-family: var(--font-heading);">
             {{ $content['hero']['heading'] ?? 'Research-Grade Quality. Uncompromising Standards.' }}
@@ -35,7 +35,7 @@
                     Crucial Compliance Notice
                 </h3>
                 <p class="text-xs sm:text-sm text-amber-900 leading-relaxed font-sans">
-                    All compounds, peptides, SARMs, and products sold by ResearchChem.uk are strictly intended for in-vitro laboratory research purposes only. They are not intended for human consumption, veterinary use, or any clinical application whatsoever.
+                    All compounds, peptides, SARMs, and products sold by Research-Chem.uk are strictly intended for in-vitro laboratory research purposes only. They are not intended for human consumption, veterinary use, or any clinical application whatsoever.
                 </p>
             </div>
         </div>

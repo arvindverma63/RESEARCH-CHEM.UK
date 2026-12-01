@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Your Research Order — Shopping Cart & Checkout | ResearchChem.uk')
+@section('title', 'Your Research Order — Shopping Cart & Checkout | Research-Chem.uk')
 @section('meta_description', 'Review your selected laboratory research compounds, multi-buy volume discounts, and UK delivery details before confirming your order.')
 
 @section('content')
@@ -281,6 +281,8 @@
                                             <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-lg bg-white border border-slate-200 p-1.5 shrink-0 flex items-center justify-center">
                                                 <img :src="item.image || '{{ asset('og-image.png') }}'"
                                                      :alt="item.name"
+                                                     width="96"
+                                                     height="96"
                                                      class="w-full h-full object-contain">
                                             </div>
 

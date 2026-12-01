@@ -1,3 +1,20 @@
+# ── PHP limits for large blog posts ──────────────────────────────────────────
+<IfModule mod_php.c>
+    php_value post_max_size 64M
+    php_value upload_max_filesize 10M
+    php_value memory_limit 256M
+    php_value max_execution_time 120
+    php_value max_input_vars 5000
+</IfModule>
+# cPanel / LiteSpeed shared hosting alternative
+<IfModule LiteSpeed>
+    php_value post_max_size 64M
+    php_value upload_max_filesize 10M
+    php_value memory_limit 256M
+    php_value max_execution_time 120
+    php_value max_input_vars 5000
+</IfModule>
+
 <IfModule mod_expires.c>
     ExpiresActive On
     ExpiresByType image/jpeg "access plus 1 year"
@@ -13,6 +30,43 @@
 </IfModule>
 
 <IfModule mod_headers.c>
+    # ── Security headers ──────────────────────────────────────────────────
+    # "always" so they are sent on error responses (404/500) too, not just 2xx.
+    # Content-Security-Policy is deliberately NOT set here: the server already
+    # emits "upgrade-insecure-requests", and a second CSP header would be
+    # intersected with it, not replace it.
+
+    # HSTS. No includeSubDomains: the TLS certificate covers only
+    # research-chem.uk and www.research-chem.uk, while
+    # autodiscover.research-chem.uk answers without a matching certificate —
+    # includeSubDomains would make browsers hard-fail on it with no bypass.
+    # To add it later, first put every live subdomain on a valid certificate.
+    Header always set Strict-Transport-Security "max-age=31536000"
+
+    # Trust the declared Content-Type. Safe here: scripts are served as
+    # application/x-javascript (an allowed JavaScript MIME type) and
+    # stylesheets as text/css.
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Send the full URL to same-origin, origin only to other HTTPS sites,
+    # nothing when downgrading to HTTP. Keeps referrer data for analytics.
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Clickjacking protection. The site frames no third-party content and is
+    # not designed to be framed itself.
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Switch off browser features the site does not use. "payment" is left
+    # unrestricted so a future checkout integration is not silently broken.
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
+
+    # Stop advertising the exact PHP build. The authoritative fix is
+    # expose_php = Off in the hosting PHP configuration; this covers the case
+    # where that setting is not available.
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+
+    # ── Caching ───────────────────────────────────────────────────────────
     <FilesMatch "\.(jpg|jpeg|png|webp|svg|ico|woff2|woff)$">
         Header set Cache-Control "max-age=31536000, public, immutable"
     </FilesMatch>
@@ -27,6 +81,12 @@
     </IfModule>
 
     RewriteEngine On
+
+    # Canonical host: www -> non-www, forced to https in a single 301 hop.
+    # Mirrors the rule in the project-root .htaccess so the redirect still
+    # applies if the document root is ever pointed straight at public/.
+    RewriteCond %{HTTP_HOST} ^www\.research-chem\.uk$ [NC]
+    RewriteRule ^(.*)$ https://research-chem.uk/$1 [L,R=301]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

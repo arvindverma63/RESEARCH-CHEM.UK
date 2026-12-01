@@ -1,7 +1,16 @@
 @extends('layouts.app')
 
-@section('title', 'Buy SARMs UK — MK-677, RAD-140, LGD-4033, YK-11 | ResearchChem.uk')
+@section('title', 'Buy SARMs UK — MK-677, RAD-140, LGD-4033, YK-11 | Research-Chem.uk')
 @section('meta_description', $content['pageSubtitle'] ?? 'Buy SARMs UK. MK-677 Ibutamoren, RAD-140 Testolone, YK-11, LGD-4033 Ligandrol, MK-2866 Ostarine, GW-501516 Cardarine. 60ml liquid, HPLC-verified, COA included. UK dispatched.')
+
+@section('json_ld')
+@include('partials.category-schema', [
+    'items' => $content['products'] ?? [],
+    'catName' => 'SARMs',
+    'catUrl' => route('sarms'),
+    'catDesc' => $content['pageSubtitle'] ?? 'Buy SARMs UK. MK-677 Ibutamoren, RAD-140 Testolone, YK-11, LGD-4033 Ligandrol, MK-2866 Ostarine, GW-501516 Cardarine. 60ml liquid, HPLC-verified, COA included. UK dispatched.',
+])
+@endsection
 
 @section('content')
 <!-- ── Hero banner ── -->
@@ -131,9 +140,13 @@
             <div class="sarms-card" x-data="{ chemOpen: false, loading: false, added: false }">
                 <!-- Image -->
                 <div class="sarms-img-area">
+                    {{-- First row (3 columns from 860px) is above the fold on desktop, so it loads eagerly. --}}
                     <img src="{{ $img }}"
                          alt="{{ $sarm['name'] }} {{ $sarm['subtitle'] ?? '' }} {{ $sarm['concentration'] ?? $sarm['dose'] ?? '' }}"
-                         loading="lazy"
+                         width="360"
+                         height="480"
+                         loading="{{ $loop->index < 3 ? 'eager' : 'lazy' }}"
+                         @if($loop->first) fetchpriority="high" @endif
                          decoding="async"
                          onerror="this.onerror=null; this.src='/assets/images/sarm-mk-677-hd.jpg';" style="width: 100%; height: 100%; object-fit: contain; object-position: center center; display: block; background: #ffffff;">
                     <div class="sarms-badge-research">Research Only</div>

@@ -1,7 +1,16 @@
 @extends('layouts.app')
 
-@section('title', 'Buy Peptide Vials UK — BPC-157, TB-500, Retatrutide | ResearchChem.uk')
+@section('title', 'Buy Peptide Vials UK — BPC-157, TB-500, Retatrutide | Research-Chem.uk')
 @section('meta_description', $content['pageSubtitle'] ?? 'Lyophilised peptide vials for laboratory research. Batch documentation is available. Orders are shipped next working day.')
+
+@section('json_ld')
+@include('partials.category-schema', [
+    'items' => $content['vials'] ?? [],
+    'catName' => 'Peptide Vials',
+    'catUrl' => route('peptides'),
+    'catDesc' => $content['pageSubtitle'] ?? 'Lyophilised peptide vials for laboratory research. Batch documentation is available. Orders are shipped next working day.',
+])
+@endsection
 
 @section('content')
 <!-- ── Hero banner ── -->
@@ -143,9 +152,13 @@
             <div class="vial-card" x-data="{ chemOpen: false, loading: false, added: false }">
                 <!-- Image -->
                 <div class="vial-img-area">
+                    {{-- First row (4 columns from 900px) is above the fold on desktop, so it loads eagerly. --}}
                     <img src="{{ $img }}"
                          alt="{{ $vial['name'] }} {{ $vial['dose'] }} research vial"
-                         loading="lazy"
+                         width="400"
+                         height="400"
+                         loading="{{ $loop->index < 4 ? 'eager' : 'lazy' }}"
+                         @if($loop->first) fetchpriority="high" @endif
                          decoding="async"
                          onerror="this.onerror=null; this.src='/assets/images/photorealistic-single-glass-research-via-ATRm5m.png';" style="display: block; width: 100%; height: 100%; object-fit: contain; object-position: center center; background: #ffffff;">
                     <div class="vial-badge-research">Research Only</div>

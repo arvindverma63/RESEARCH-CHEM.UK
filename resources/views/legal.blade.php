@@ -1,7 +1,15 @@
 @extends('layouts.app')
 
-@section('title', ($content['meta']['title'] ?? $pageTitle) . ' | ResearchChem.uk')
-@section('meta_description', $content['meta']['description'] ?? 'Legal policies and documentation for ResearchChem.uk.')
+@php
+    // The legal JSON titles already end with the brand; appending it unconditionally
+    // produced "Shipping Policy | Research-Chem.uk | Research-Chem.uk".
+    $legalTitle = $content['meta']['title'] ?? $pageTitle;
+    if (stripos($legalTitle, 'Research-Chem.uk') === false) {
+        $legalTitle .= ' | Research-Chem.uk';
+    }
+@endphp
+@section('title', $legalTitle)
+@section('meta_description', $content['meta']['description'] ?? 'Legal policies and documentation for Research-Chem.uk.')
 
 @section('content')
 <!-- Header Banner -->

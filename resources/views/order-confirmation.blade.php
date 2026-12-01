@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Order Confirmation — ResearchChem.uk')
+@section('title', 'Order Confirmation — Research-Chem.uk')
 
 @section('content')
 <div class="max-w-3xl mx-auto px-4 py-16 text-center">
@@ -12,7 +12,7 @@
         Order Confirmed
     </h1>
     <p class="text-slate-600 mb-8 max-w-lg mx-auto">
-        Thank you for your order with ResearchChem.uk. Your research compounds will be packaged discreetly and shipped next working day.
+        Thank you for your order with Research-Chem.uk. Your research compounds will be packaged discreetly and shipped next working day.
     </p>
 
     <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-left mb-8 space-y-3 text-sm">

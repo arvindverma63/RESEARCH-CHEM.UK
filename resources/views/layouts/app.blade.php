@@ -1,9 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="overflow-x:hidden;">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NWCNX2VG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'?l='+l:'';j.async=true;j.src=
+'/f4lh'+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer');</script>
+<!-- End Google Tag Manager -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Buy Research Peptides & SARMs UK | ResearchChem.uk')</title>
+    <title>@yield('title', 'Buy Research Peptides & SARMs UK | Research-Chem.uk')</title>
     <meta name="description" content="@yield('meta_description', 'UK supplier of laboratory research compounds. Peptide vials, SARMs and pen kits with batch documentation available. Orders shipped next working day.')">
     @hasSection('meta_keywords')
     <meta name="keywords" content="@yield('meta_keywords')">
@@ -11,18 +24,26 @@
     <link rel="canonical" href="@yield('canonical', url()->current())">
 
     <!-- Open Graph -->
-    <meta property="og:site_name" content="ResearchChem.uk">
-    <meta property="og:title" content="@yield('og_title', 'Retatrutide Pen Kit & Research Peptides UK | ResearchChem.uk')">
+    <meta property="og:site_name" content="Research-Chem.uk">
+    <meta property="og:title" content="@yield('og_title', 'Retatrutide Pen Kit & Research Peptides UK | Research-Chem.uk')">
     <meta property="og:description" content="@yield('og_description', 'UK supplier of laboratory research compounds. Lyophilised vials, SARMs and pen kits. Orders shipped next working day.')">
     <meta property="og:url" content="@yield('canonical', url()->current())">
     <meta property="og:type" content="@yield('og_type', 'website')">
-    <meta property="og:image" content="@yield('og_image', asset('og-image.png'))">
+    <meta property="og:image" content="@yield('og_image', asset('og-image.jpg'))">
+    @hasSection('og_image')
+    @else
+    {{-- Dimensions/type describe the default image only; pages that set og_image use their own. --}}
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Research-Chem.uk research peptide vials on a laboratory bench">
+    @endif
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('og_title', 'Retatrutide Pen Kit & Research Peptides UK | ResearchChem.uk')">
+    <meta name="twitter:title" content="@yield('og_title', 'Retatrutide Pen Kit & Research Peptides UK | Research-Chem.uk')">
     <meta name="twitter:description" content="@yield('og_description', 'UK supplier of laboratory research compounds. Orders shipped next working day.')">
-    <meta name="twitter:image" content="@yield('og_image', asset('og-image.png'))">
+    <meta name="twitter:image" content="@yield('og_image', asset('og-image.jpg'))">
 
     @include('partials.pwa-head')
 
@@ -35,8 +56,9 @@
 
     <!-- Schema.org JSON-LD -->
     @yield('json_ld')
+    @stack('head')
 </head>
-<body class="min-h-screen flex flex-col bg-white text-slate-800 antialiased font-sans selection:bg-blue-600 selection:text-white"
+<body class="min-h-screen flex flex-col bg-white text-slate-800 antialiased font-sans selection:bg-blue-600 selection:text-white" style="overflow-x:hidden;"
       x-data="{
           mobileOpen: false,
           ageVerified: (function() {
@@ -100,7 +122,8 @@
             $navCategories = \App\Services\ContentService::getCategories();
             $staticLinks = [
                 ['label' => 'COA', 'url' => route('coa'), 'active' => request()->routeIs('coa')],
-                ['label' => 'Compliance', 'url' => route('compliance'), 'active' => request()->routeIs('compliance')],
+                ['label' => 'Blog', 'url' => route('blog.index'), 'active' => request()->routeIs('blog.*')],
+
                 ['label' => 'Contact', 'url' => route('contact'), 'active' => request()->routeIs('contact')],
             ];
         @endphp
@@ -219,16 +242,19 @@
                                     <div class="w-full aspect-square rounded-xs overflow-hidden bg-slate-50 mb-2 flex items-center justify-center p-2 border border-slate-100 group-hover:border-blue-200">
                                         <img src="{{ $prod['image'] }}"
                                              alt="{{ $prod['name'] }}"
+                                             width="400"
+                                             height="400"
                                              loading="lazy"
                                              decoding="async"
                                              onerror="this.onerror=null; this.src='/assets/images/photorealistic-single-glass-research-via-ATRm5m.png';" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200">
                                     </div>
-                                    <!-- Title -->
-                                    <h4 class="text-xs font-bold text-slate-900 group-hover:text-blue-700 truncate leading-snug"
+                                    {{-- Title: a nav label, not a document heading. As an h4 it put
+                                         25 identical headings ahead of every page's main h1. --}}
+                                    <span class="block text-xs font-bold text-slate-900 group-hover:text-blue-700 truncate leading-snug"
                                         style="font-family: var(--font-heading);"
                                         title="{{ $prod['name'] }}">
                                         {{ $prod['name'] }}
-                                    </h4>
+                                    </span>
                                     <!-- Dose -->
                                     @if(!empty($prod['dose']))
                                         <span class="text-[10px] font-mono text-slate-500 truncate mb-1">
@@ -287,7 +313,7 @@
                                 @foreach($cat['products'] as $prod)
                                     <a href="{{ route('products.show', $prod['slug']) }}" @click="mobileOpen = false"
                                        class="flex items-center gap-2 p-1.5 bg-white rounded-xs border border-slate-200 hover:border-blue-600">
-                                        <img src="{{ $prod['image'] }}" alt="{{ $prod['name'] }}" onerror="this.onerror=null; this.src='/assets/images/photorealistic-single-glass-research-via-ATRm5m.png';" class="w-9 h-9 object-contain shrink-0 bg-white p-0.5">
+                                        <img src="{{ $prod['image'] }}" alt="{{ $prod['name'] }}" width="36" height="36" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='/assets/images/photorealistic-single-glass-research-via-ATRm5m.png';" class="w-9 h-9 object-contain shrink-0 bg-white p-0.5">
                                         <div class="min-w-0 flex-1">
                                             <div class="text-[11px] font-bold text-slate-900 truncate" style="font-family: var(--font-heading);">
                                                 {{ $prod['name'] }}
@@ -384,6 +410,53 @@
                          style="border-color: #0052a3; background: #0052a3;">
                         🇬🇧 UK ORDERS &amp; DELIVERY ONLY
                     </div>
+
+                    <!-- Social Links -->
+                    <div class="mt-6">
+                        <h3 class="text-xs font-bold tracking-widest uppercase mb-3 text-blue-400" style="font-family: var(--font-heading);">
+                            Follow Us
+                        </h3>
+                        <ul class="flex items-center gap-3">
+                            <li>
+                                <a href="https://www.instagram.com/researchchem.uk/"
+                                   target="_blank" rel="noopener noreferrer me"
+                                   aria-label="Follow Research-Chem.uk on Instagram"
+                                   title="Instagram"
+                                   class="social-link flex items-center justify-center w-9 h-9 rounded-sm border text-slate-400 hover:text-white transition-colors"
+                                   style="border-color: #1e2530;">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                                        <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38C1.35 2.68.93 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.66 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.13-1.38.66-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.93 19.86.63 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0Z"/>
+                                        <path d="M12 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/>
+                                        <circle cx="18.41" cy="5.59" r="1.44"/>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.facebook.com/researchchemcouk"
+                                   target="_blank" rel="noopener noreferrer me"
+                                   aria-label="Follow Research-Chem.uk on Facebook"
+                                   title="Facebook"
+                                   class="social-link flex items-center justify-center w-9 h-9 rounded-sm border text-slate-400 hover:text-white transition-colors"
+                                   style="border-color: #1e2530;">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                                        <path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07Z"/>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://x.com/researchchemuk2"
+                                   target="_blank" rel="noopener noreferrer me"
+                                   aria-label="Follow Research-Chem.uk on X (formerly Twitter)"
+                                   title="X (formerly Twitter)"
+                                   class="social-link flex items-center justify-center w-9 h-9 rounded-sm border text-slate-400 hover:text-white transition-colors"
+                                   style="border-color: #1e2530;">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                                        <path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.46l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41Z"/>
+                                    </svg>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
 
                 <!-- Product Links -->
@@ -406,6 +479,7 @@
                     <ul class="flex flex-col gap-2.5 text-xs">
                         <li><a href="{{ route('compliance') }}" class="text-slate-400 hover:text-white transition-colors">About &amp; Compliance</a></li>
                         <li><a href="{{ route('coa') }}" class="text-slate-400 hover:text-white transition-colors">Certificate of Analysis</a></li>
+                        <li><a href="{{ route('faq') }}" class="text-slate-400 hover:text-white transition-colors">FAQ</a></li>
                         <li><a href="{{ route('legal.shipping-policy') }}" class="text-slate-400 hover:text-white transition-colors">Shipping Policy</a></li>
                         <li><a href="{{ route('contact') }}" class="text-slate-400 hover:text-white transition-colors">Contact</a></li>
                     </ul>
@@ -428,7 +502,7 @@
             </div>
 
             <div class="mt-12 pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
-                <p>&copy; {{ date('Y') }} ResearchChem.uk. All rights reserved. Supplied exclusively for laboratory research.</p>
+                <p>&copy; {{ date('Y') }} Research-Chem.uk. All rights reserved. Supplied exclusively for laboratory research.</p>
             </div>
         </div>
     </footer>

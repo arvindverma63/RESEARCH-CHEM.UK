@@ -6,6 +6,7 @@ use App\Mail\HostingerApiTransport;
 use App\Models\Setting;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -23,6 +24,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->pinGeneratedUrlsToCanonicalHost();
+        $this->hideRuntimeVersionHeader();
+
         // Hostinger Mail API driver (MAIL_MAILER=hostinger or chosen in Admin → Settings)
         Mail::extend('hostinger', function (array $config) {
             return new HostingerApiTransport(
@@ -33,6 +37,60 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->applyMailSettingsFromDatabase();
+    }
+
+    /**
+     * Drop the X-Powered-By header that advertises the exact PHP build.
+     *
+     * PHP emits this from the SAPI, so a "Header unset" in .htaccess does not
+     * always strip it. The authoritative fix is expose_php = Off in the
+     * hosting PHP configuration; this is the in-application fallback.
+     */
+    private function hideRuntimeVersionHeader(): void
+    {
+        if (PHP_SAPI === 'cli' || headers_sent()) {
+            return;
+        }
+
+        header_remove('X-Powered-By');
+    }
+
+    /**
+     * Pin every generated URL to the canonical origin.
+     *
+     * url()->current(), url('/') and asset() otherwise echo back whatever host
+     * the request arrived on, so the site served itself on both research-chem.uk
+     * and www.research-chem.uk with a *self*-referencing canonical on each —
+     * two fully canonicalised copies of every page, and nothing telling Google
+     * which one is authoritative.
+     *
+     * The .htaccess 301 is the primary fix; this makes the canonical host a
+     * property of the application rather than of the request, so a lost rewrite
+     * rule or a new host alias cannot silently reintroduce the split.
+     *
+     * Requests on a local host are left untouched, so local development keeps
+     * generating localhost URLs exactly as before.
+     */
+    private function pinGeneratedUrlsToCanonicalHost(): void
+    {
+        $canonical = (string) config('seo.canonical_url');
+
+        // Never force an unusable root URL onto the whole application.
+        if (! preg_match('~^https?://[^/\s]+$~i', $canonical)) {
+            return;
+        }
+
+        $host = request()?->getHost();
+
+        if ($host !== null && in_array($host, (array) config('seo.local_hosts', []), true)) {
+            return;
+        }
+
+        URL::forceRootUrl($canonical);
+
+        if (str_starts_with(strtolower($canonical), 'https://')) {
+            URL::forceScheme('https');
+        }
     }
 
     /**

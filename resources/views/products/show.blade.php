@@ -1,21 +1,113 @@
 @extends('layouts.app')
 
 @php
-    $penKitSeo = [
+    // Per-product SEO title and meta description. Values saved in the admin
+    // (seo_title / meta_description) still take precedence; these apply when those
+    // fields are empty. Copy uses only facts published on the site: strength, format,
+    // the published purity specification, and a COA only where /coa lists one.
+    $productSeo = [
         'retatrutide-pen-kit' => [
-            'title' => 'Retatrutide Pen Kit UK — Buy Reta Pen 40mg | ResearchChem.uk',
+            'title' => 'Retatrutide Pen Kit UK — Buy Reta Pen 40mg | Research-Chem.uk',
             'desc' => "Buy the Retatrutide pen kit (Reta pen) — 40mg vial, micro pin injector pen & 32G needles. UK's bestselling peptide pen kit. Shipped next working day.",
         ],
         'wolverine-pen-kit' => [
-            'title' => 'Wolverine Peptide Pen Kit UK — BPC-157 & TB-500 20mg | ResearchChem.uk',
+            'title' => 'Wolverine Peptide Pen Kit UK — BPC-157 & TB-500 20mg | Research-Chem.uk',
             'desc' => "Buy the Wolverine peptide pen kit — BPC-157 & TB-500 20mg blend, micro pin injector pen & 32G needles. Complete research kit shipped next working day.",
         ],
         'glow-ghk-cu-pen-kit' => [
-            'title' => 'GLOW GHK-CU Peptide Pen Kit UK — 70mg Research Kit | ResearchChem.uk',
+            'title' => 'GLOW GHK-CU Peptide Pen Kit UK — 70mg Research Kit | Research-Chem.uk',
             'desc' => "Buy the GLOW GHK-CU peptide pen kit — 70mg GHK-CU blend, micro pin injector pen & 32G needles. Complete copper peptide research kit. UK shipped next working day.",
         ],
+        'bpc-157' => [
+            'title' => 'Buy BPC-157 10mg Research Peptide Vial UK | Research-Chem.uk',
+            'desc' => 'BPC-157 10mg synthetic pentadecapeptide in a lyophilised vial at ≥98% HPLC purity, with batch COA. In-vitro research only. Ships next working day from the UK.',
+        ],
+        'mots-c-uk-mitochondrial-derived-research-peptide-hplc-verified-batch-coa' => [
+            'title' => 'Buy MOTS-c 40mg Research Peptide Vial UK | Research-Chem.uk',
+            'desc' => 'MOTS-c 40mg mitochondrial-derived peptide in a 3ml lyophilised research vial, specified at ≥98% HPLC purity. Strictly in-vitro use. Ships next working day.',
+        ],
+        'tesamorelin-10mg-uk-growth-hormone-releasing-factor-research-peptide' => [
+            'title' => 'Buy Tesamorelin 10mg Research Peptide UK | Research-Chem.uk',
+            'desc' => 'Tesamorelin 10mg, a synthetic GHRH analogue peptide supplied as a white lyophilised powder at ≥98% HPLC purity. In-vitro research only. UK dispatch.',
+        ],
+        'pt-141-uk-bremelanotide-research-peptide' => [
+            'title' => 'PT-141 Bremelanotide 10mg Peptide Vial UK | Research-Chem.uk',
+            'desc' => 'PT-141 (bremelanotide) 10mg, a synthetic α-MSH analogue peptide in a lyophilised vial, specified at ≥98% HPLC purity. In-vitro use only. Ships next working day.',
+        ],
+        'tb-500' => [
+            'title' => 'Buy TB-500 10mg Research Peptide Vial UK | Research-Chem.uk',
+            'desc' => 'TB-500 10mg, a synthetic thymosin β-4 analogue in a lyophilised vial at ≥98% HPLC purity, with batch COA. In-vitro research only. Ships next working day.',
+        ],
+        'wolverine' => [
+            'title' => 'Wolverine BPC-157 + TB-500 20mg Blend UK | Research-Chem.uk',
+            'desc' => 'Wolverine 20mg lyophilised blend of BPC-157 and TB-500, each component ≥98% HPLC purity, with batch COAs. In-vitro research only. Ships next working day.',
+        ],
+        'retatrutide' => [
+            'title' => 'Buy Retatrutide 40mg Research Peptide UK | Research-Chem.uk',
+            'desc' => 'Retatrutide 40mg GIP, GLP-1 and glucagon receptor agonist peptide, lyophilised at ≥98% HPLC purity with batch COA. In-vitro research only. UK dispatch.',
+        ],
+        'ipamorelin' => [
+            'title' => 'Buy Ipamorelin 10mg Research Peptide UK | Research-Chem.uk',
+            'desc' => 'Ipamorelin 10mg selective GHSR-1a pentapeptide in a lyophilised vial at ≥98.5% HPLC purity, with batch COA. In-vitro research only. Ships next working day.',
+        ],
+        'cjc-1295-dac' => [
+            'title' => 'Buy CJC-1295 with DAC 5mg Peptide Vial UK | Research-Chem.uk',
+            'desc' => 'CJC-1295 with DAC 5mg, a modified GHRH analogue in a lyophilised vial at ≥98% HPLC purity, with batch COA. In-vitro use only. Ships next working day.',
+        ],
+        'ghk-cu' => [
+            'title' => 'Buy GHK-CU 50mg Copper Peptide Vial UK | Research-Chem.uk',
+            'desc' => 'GHK-CU 50mg copper tripeptide complex, a blue lyophilised powder at ≥98% HPLC purity with batch COA. For in-vitro research only. UK dispatch next working day.',
+        ],
+        'glow-ghk-cu' => [
+            'title' => 'GLOW GHK-CU 70mg Copper Peptide Vial UK | Research-Chem.uk',
+            'desc' => 'GLOW GHK-CU 70mg high-concentration copper peptide vial at ≥99% HPLC purity, with batch COA for the GHK-Cu component. In-vitro research only. UK dispatch.',
+        ],
+        'nad' => [
+            'title' => 'NAD+ 500mg Lyophilised Research Vial UK | Research-Chem.uk',
+            'desc' => 'NAD+ 500mg oxidised coenzyme in a 10ml lyophilised research vial at ≥99% HPLC purity, with batch COA. For in-vitro laboratory use only. Ships next working day.',
+        ],
+        'bacteriostatic-water' => [
+            'title' => 'Buy Bacteriostatic Water 10ml Vial UK | Research-Chem.uk',
+            'desc' => 'Bacteriostatic water 10ml with 0.9% benzyl alcohol, sterile-filtered at 0.22 µm, for reconstituting lyophilised research peptides. Batch COA. UK dispatch.',
+        ],
+        'tirzepatide' => [
+            'title' => 'Buy Tirzepatide 10mg Research Peptide UK | Research-Chem.uk',
+            'desc' => 'Tirzepatide 10mg dual GIP and GLP-1 receptor agonist peptide, lyophilised at ≥98% HPLC purity with batch COA. In-vitro research only. Ships next working day.',
+        ],
+        'epithalon' => [
+            'title' => 'Buy Epithalon 10mg Research Peptide UK | Research-Chem.uk',
+            'desc' => 'Epithalon 10mg synthetic tetrapeptide (Ala-Glu-Asp-Gly), lyophilised at ≥98.5% HPLC purity, with batch COA. In-vitro research only. Ships next working day.',
+        ],
+        'ss-31' => [
+            'title' => 'Buy SS-31 10mg Research Peptide Vial UK | Research-Chem.uk',
+            'desc' => 'SS-31 10mg Szeto-Schiller mitochondria-targeted tetrapeptide, lyophilised at ≥98% HPLC purity with batch COA. In-vitro use only. Ships next working day.',
+        ],
+        'mk-677-ibutamoren' => [
+            'title' => 'MK-677 Ibutamoren 25mg/ml 60ml Liquid UK | Research-Chem.uk',
+            'desc' => 'MK-677 (ibutamoren) 25mg/ml in a 60ml calibrated dropper bottle, propylene glycol carrier, ≥99% HPLC purity with batch COA. In-vitro use only. UK dispatch.',
+        ],
+        'rad-140-testolone' => [
+            'title' => 'RAD-140 Testolone 10mg/ml 60ml Liquid UK | Research-Chem.uk',
+            'desc' => 'RAD-140 (testolone) 10mg/ml research solution in a 60ml dropper bottle with food-grade propylene glycol, ≥99% HPLC purity and batch COA. In-vitro use only.',
+        ],
+        'yk-11-myostine' => [
+            'title' => 'YK-11 Myostine 10mg/ml 60ml Liquid UK | Research-Chem.uk',
+            'desc' => 'YK-11 (myostine) 10mg/ml solution in a 60ml calibrated dropper bottle at ≥98.5% HPLC purity, with batch COA. For in-vitro research only. Ships next working day.',
+        ],
+        'lgd-4033-ligandrol' => [
+            'title' => 'LGD-4033 Ligandrol 10mg/ml 60ml Liquid UK | Research-Chem.uk',
+            'desc' => 'LGD-4033 (ligandrol) 10mg/ml, a 60ml research solution in propylene glycol at ≥99% HPLC purity, with batch COA. In-vitro research only. Ships next working day.',
+        ],
+        'mk-2866-ostarine' => [
+            'title' => 'MK-2866 Ostarine 20mg/ml 60ml Liquid UK | Research-Chem.uk',
+            'desc' => 'MK-2866 (ostarine) 20mg/ml in a 60ml dropper bottle with food-grade propylene glycol carrier, ≥99% HPLC purity and batch COA. In-vitro research only.',
+        ],
+        'gw-501516-cardarine' => [
+            'title' => 'GW-501516 Cardarine 10mg/ml Liquid UK | Research-Chem.uk',
+            'desc' => 'GW-501516 (cardarine) 10mg/ml PPARδ agonist research solution in a 60ml bottle at ≥98.5% HPLC purity, with batch COA. In-vitro use only. Ships next working day.',
+        ],
     ];
-    $seo = $penKitSeo[$id] ?? null;
+    $seo = $productSeo[$id] ?? null;
     $pageTitle = !empty($product['seo_title']) ? $product['seo_title'] : ($seo['title'] ?? (($product['name'] ?? 'Product') . ' – Research-Chem.uk'));
     $metaDesc = !empty($product['meta_description']) ? $product['meta_description'] : ($seo['desc'] ?? ('Buy ' . ($product['name'] ?? 'Compound') . ' — laboratory-grade research compound. Certificate of Analysis included. UK shipped next working day.'));
     $metaKeywords = !empty($product['meta_keywords']) ? $product['meta_keywords'] : null;
@@ -42,58 +134,68 @@
 </script>
     @endif
 @else
+@php
+    // Built as an array and encoded with @json below. Interpolating values with
+    // {{ }} inside a JSON-LD block runs htmlspecialchars(), which escapes for
+    // HTML, not for JSON. Measured against the previous markup: & ' " and
+    // </script> stayed valid JSON but reached consumers corrupted (&amp;,
+    // &#039;, &quot;), while a backslash or a newline in any value produced
+    // invalid JSON and voided the whole block. json_encode() escapes correctly
+    // for JSON; JSON_HEX_TAG additionally prevents a </script> breakout.
+    $productSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Product',
+                'name' => $product['name'] ?? '',
+                'description' => $metaDesc,
+                'url' => url()->current(),
+                'image' => $absoluteImage,
+                'sku' => $id,
+                'brand' => [
+                    '@type' => 'Brand',
+                    'name' => 'Research-Chem.uk',
+                ],
+                'offers' => [
+                    '@type' => 'Offer',
+                    'priceCurrency' => 'GBP',
+                    'price' => number_format(($product['price_pence'] ?? 0) / 100, 2, '.', ''),
+                    'availability' => 'https://schema.org/InStock',
+                    'itemCondition' => 'https://schema.org/NewCondition',
+                    'url' => url()->current(),
+                    'seller' => [
+                        '@id' => url('/') . '/#organization',
+                    ],
+                ],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    [
+                        '@type' => 'ListItem',
+                        'position' => 1,
+                        'name' => 'Home',
+                        'item' => url('/'),
+                    ],
+                    [
+                        '@type' => 'ListItem',
+                        'position' => 2,
+                        'name' => $product['category_label'] ?? 'Catalog',
+                        'item' => url($product['category_url'] ?? '/'),
+                    ],
+                    [
+                        '@type' => 'ListItem',
+                        'position' => 3,
+                        'name' => $product['name'] ?? '',
+                        'item' => url()->current(),
+                    ],
+                ],
+            ],
+        ],
+    ];
+@endphp
 <script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Product",
-      "name": "{{ $product['name'] }}",
-      "description": "{{ $metaDesc }}",
-      "url": "{{ url()->current() }}",
-      "image": "{{ $absoluteImage }}",
-      "sku": "{{ $id }}",
-      "brand": {
-        "@type": "Brand",
-        "name": "ResearchChem.uk"
-      },
-      "offers": {
-        "@type": "Offer",
-        "priceCurrency": "GBP",
-        "price": "{{ number_format(($product['price_pence'] ?? 0) / 100, 2, '.', '') }}",
-        "availability": "https://schema.org/InStock",
-        "itemCondition": "https://schema.org/NewCondition",
-        "url": "{{ url()->current() }}",
-        "seller": {
-          "@id": "{{ url('/') }}/#organization"
-        }
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "{{ url('/') }}"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "{{ $product['category_label'] ?? 'Catalog' }}",
-          "item": "{{ url($product['category_url'] ?? '/') }}"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "{{ $product['name'] }}",
-          "item": "{{ url()->current() }}"
-        }
-      ]
-    }
-  ]
-}
+@json($productSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT)
 </script>
 @endif
 @endsection
@@ -170,6 +272,8 @@
         <div class="flex flex-col gap-4">
             <div class="relative w-full aspect-square overflow-hidden border border-slate-200 rounded-2xl bg-[#f0f7ff] p-8 flex items-center justify-center shadow-xs">
                 <img src="{{ $productImage }}" alt="{{ $product['name'] }}"
+                     width="600"
+                     height="600"
                      class="w-full h-full object-contain"
                      fetchpriority="high"
                      decoding="async"

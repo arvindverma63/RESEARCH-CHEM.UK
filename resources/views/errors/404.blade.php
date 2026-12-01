@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Page Not Found — ResearchChem.uk')
+@section('title', 'Page Not Found — Research-Chem.uk')
 
 @section('content')
 <div class="max-w-2xl mx-auto px-4 py-24 text-center">

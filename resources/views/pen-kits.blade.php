@@ -1,7 +1,16 @@
 @extends('layouts.app')
 
-@section('title', 'Retatrutide Pen Kit UK — Reta Pen, Peptide Pens & Research Kits | ResearchChem.uk')
+@section('title', 'Retatrutide Pen Kit UK — Reta Pen, Peptide Pens & Research Kits | Research-Chem.uk')
 @section('meta_description', 'Buy Retatrutide pen kits (Reta pen), Wolverine, and GLOW GHK-CU peptide pen kits in the UK. Bestselling research compound kits with micro pin injector pen. Shipped next working day.')
+
+@section('json_ld')
+@include('partials.category-schema', [
+    'items' => $content['PRODUCTS'] ?? [],
+    'catName' => 'Pen Kits',
+    'catUrl' => route('pen-kits'),
+    'catDesc' => 'Buy Retatrutide pen kits (Reta pen), Wolverine, and GLOW GHK-CU peptide pen kits in the UK. Bestselling research compound kits with micro pin injector pen. Shipped next working day.',
+])
+@endsection
 
 @section('content')
     <style>
@@ -136,6 +145,10 @@
                 $slug = $kit['slug'];
                 $img = $kit['image'] ?? ($imgMap[$slug] ?? "/assets/images/pen-kit-{$slug}-hd.jpg");
                 $tiers = $kit['tiers'] ?? [];
+                // The image renders at width:100% with auto height, so width/height must carry the
+                // real aspect ratio to reserve the right space. Fall back to the typical pen-kit ratio.
+                $imgFile = public_path(ltrim((string) parse_url($img, PHP_URL_PATH), '/'));
+                [$imgW, $imgH] = (is_file($imgFile) && ($imgDims = @getimagesize($imgFile))) ? [$imgDims[0], $imgDims[1]] : [1611, 976];
             @endphp
             <div style="background-color: #fff; border-radius: 6px; margin-bottom: 16px; border: 1.5px solid #0052a3; overflow: hidden;"
                 x-data="{
@@ -157,9 +170,14 @@
                 <!-- Product Presentation Image -->
                 <div
                     style="position: relative; width: 100%; background-color: #ffffff; display: flex; align-items: center; justify-content: center; min-height: 240px; padding: 16px; box-sizing: border-box;">
-                    <img src="{{ $img }}" alt="{{ $kit['name'] }} {{ $kit['dose'] }} Pen Kit" loading="lazy" decoding="async"
+                    {{-- Single-column list: only the first kit reaches the desktop fold. --}}
+                    <img src="{{ $img }}" alt="{{ $kit['name'] }} {{ $kit['dose'] }} Pen Kit"
+                        width="{{ $imgW }}" height="{{ $imgH }}"
+                        loading="{{ $loop->first ? 'eager' : 'lazy' }}"
+                        @if($loop->first) fetchpriority="high" @endif
+                        decoding="async"
                         onerror="this.onerror=null; this.src='/assets/images/pen-kit-retatrutide-hd.jpg';"
-                        style="width: 100%; max-height: 340px; object-fit: contain; display: block; background: #ffffff;">
+                        style="width: 100%; height: auto; max-height: 340px; object-fit: contain; display: block; background: #ffffff;">
 
                     <!-- Top Badges -->
                     <div

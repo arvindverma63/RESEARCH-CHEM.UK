@@ -13,18 +13,11 @@ Disallow: /pay/
 # API routes
 Disallow: /api/
 
-# Legacy redirect paths — canonical versions are indexed instead
-Disallow: /products/mk-677$
-Disallow: /products/mk677
-Disallow: /products/mk-677-liquid
-Disallow: /products/mk-677-liquid-60ml
-Disallow: /products/mk-677-ibutamoren-60ml
-
-# Dead/stub routes that return 404 or are not real pages
-Disallow: /products$
-Disallow: /peptides$
-Disallow: /sarms$
-Disallow: /catalogue
+# Legacy paths (/products, /peptides, /sarms, /catalogue and the mk-677
+# variants) are intentionally NOT disallowed. They are live 301 redirects
+# defined in routes/web.php, not dead routes — blocking them would stop
+# crawlers following the redirect, so any link or legacy index entry pointing
+# at them could not pass its value on to the canonical URL.
 
 # Sitemap location
 Sitemap: https://research-chem.uk/sitemap.xml

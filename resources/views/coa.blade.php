@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'Peptide & SARM Certificates of Analysis UK | ResearchChem.uk')
+@section('title', 'Peptide & SARM Certificates of Analysis UK | Research-Chem.uk')
 @section('meta_description', 'Third-party HPLC-verified certificates of analysis for BPC-157, TB-500, Retatrutide, MK-677, RAD-140, LGD-4033 and all research compounds. Purity, batch number and test date for full traceability.')
 
 @section('content')
-<div x-data="{ lightbox: null }" @keydown.escape.window="lightbox = null">
+<div x-data="{ lightbox: null, lightboxW: null, lightboxH: null }" @keydown.escape.window="lightbox = null">
 
     <!-- ── PAGE HEADER ── -->
     <div style="background-color: #0052a3; padding: 32px 24px 28px; text-align: center;">
@@ -107,6 +107,15 @@
                                 @foreach($cat['items'] as $idx => $item)
                                     @php
                                         $rowBg = $idx % 2 === 0 ? '#ffffff' : '#f7f7f7';
+                                        // Certificates differ in shape, so the lightbox image takes the
+                                        // opened file's own width/height ("null" leaves them unset).
+                                        $coaW = $coaH = 'null';
+                                        if (!empty($item['coaImg'])) {
+                                            $coaFile = public_path(ltrim((string) parse_url($item['coaImg'], PHP_URL_PATH), '/'));
+                                            if (is_file($coaFile) && ($coaDims = @getimagesize($coaFile))) {
+                                                [$coaW, $coaH] = [(int) $coaDims[0], (int) $coaDims[1]];
+                                            }
+                                        }
                                     @endphp
                                     <tr style="background-color: {{ $rowBg }};">
                                         <td style="padding: 10px 14px; font-weight: 600; color: #0a1a2e; background-color: {{ $rowBg }}; border-bottom: 1px solid #dde8f5;">
@@ -130,7 +139,7 @@
                                         <td style="padding: 10px 14px; background-color: {{ $rowBg }}; border-bottom: 1px solid #dde8f5;">
                                             @if(!empty($item['coaImg']))
                                                 <button type="button"
-                                                        @click="lightbox = '{{ $item['coaImg'] }}'"
+                                                        @click="lightbox = '{{ $item['coaImg'] }}'; lightboxW = {{ $coaW }}; lightboxH = {{ $coaH }}"
                                                         style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; padding: 5px 10px; background-color: #e8f0fb; color: #0052a3; border: 1px solid #0052a3; cursor: pointer; font-family: var(--font-heading); border-radius: 2px;">
                                                     <i data-lucide="download" class="w-3 h-3"></i>
                                                     View COA
@@ -175,7 +184,7 @@
     <section style="background-color: #f4f8ff; border-top: 1px solid #c8d8ec;">
         <div style="max-width: 960px; margin: 0 auto; padding: 20px 24px;">
             <p style="font-size: 0.72rem; color: #7a8a9a; line-height: 1.7; text-align: center; max-width: 700px; margin: 0 auto;" class="font-sans">
-                All compounds supplied by ResearchChem.uk are intended strictly for laboratory research purposes only.
+                All compounds supplied by Research-Chem.uk are intended strictly for laboratory research purposes only.
                 Not for human consumption. For use by qualified researchers in controlled laboratory environments.
                 Purity figures are derived from third-party HPLC analysis of the stated batch number.
             </p>
@@ -216,6 +225,8 @@
             <!-- COA Document Image -->
             <div style="background-color: #ffffff; padding: 12px; display: flex; justify-content: center;">
                 <img :src="lightbox"
+                     :width="lightboxW"
+                     :height="lightboxH"
                      alt="Official Certificate of Analysis"
                      @click.stop
                      style="display: block; width: 100%; height: auto; box-shadow: 0 4px 14px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; border-radius: 2px;">

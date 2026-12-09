@@ -107,6 +107,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               this.showAgeGate = false;
               this.ageVerified = true;
               document.body.style.overflow = '';
+              window.dispatchEvent(new CustomEvent('rc-age-confirmed'));
               if (!localStorage.getItem('rc_cookie_consent')) {
                   setTimeout(() => this.showCookieBanner = true, 600);
               }
@@ -654,6 +655,81 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
     </div>
 
+    {{-- ── First-visit sale announcement (salePopup in app.js: once per sale, after age gate + cookie choice) ── --}}
+    @if(!empty($saleFrontend))
+        <div x-data="salePopup" x-show="open" x-cloak
+             @keydown.escape.window="close()"
+             class="rc-sale-modal" role="dialog" aria-modal="true" aria-labelledby="rc-sale-modal-title">
+            <div class="rc-sale-modal-backdrop" @click="close()"
+                 x-show="open" x-transition:enter="rc-fade-enter" x-transition:enter-start="rc-fade-from" x-transition:leave="rc-fade-enter" x-transition:leave-end="rc-fade-from"></div>
+            <div class="rc-sale-modal-card {{ $saleFrontend['theme'] ? 'is-festive' : '' }}"
+                 x-show="open" x-transition:enter="rc-pop-enter" x-transition:enter-start="rc-pop-from" x-transition:leave="rc-fade-enter" x-transition:leave-end="rc-fade-from">
+                <button type="button" class="rc-sale-modal-close" @click="close()" aria-label="Close">&times;</button>
+
+                <div class="rc-sale-modal-art" aria-hidden="true">
+                    {{-- Santa, drawn inline (no image request) --}}
+                    <svg class="rc-santa" viewBox="0 0 160 160" width="132" height="132" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="80" cy="84" r="66" fill="#fef3c7" opacity=".18"/>
+                        <path d="M38 70 C44 30, 98 18, 124 44 L138 92 L112 74 Z" fill="#dc2626"/>
+                        <path d="M118 48 C128 56, 134 70, 138 92" stroke="#b91c1c" stroke-width="3" fill="none" opacity=".5"/>
+                        <circle cx="139" cy="96" r="11" fill="#fff"/>
+                        <rect x="32" y="64" width="96" height="18" rx="9" fill="#fff"/>
+                        <ellipse cx="80" cy="96" rx="34" ry="28" fill="#fcd5b5"/>
+                        <circle cx="66" cy="92" r="4" fill="#1f2937"/>
+                        <circle cx="94" cy="92" r="4" fill="#1f2937"/>
+                        <circle cx="67.5" cy="90.5" r="1.3" fill="#fff"/>
+                        <circle cx="95.5" cy="90.5" r="1.3" fill="#fff"/>
+                        <path d="M60 84 Q66 80 72 84 M88 84 Q94 80 100 84" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        <circle cx="58" cy="104" r="6" fill="#f87171" opacity=".45"/>
+                        <circle cx="102" cy="104" r="6" fill="#f87171" opacity=".45"/>
+                        <path d="M44 104 C40 136, 64 154, 80 154 C96 154, 120 136, 116 104 C110 116, 96 118, 80 116 C64 118, 50 116, 44 104 Z" fill="#fff"/>
+                        <path d="M64 108 C70 102, 78 104, 80 108 C82 104, 90 102, 96 108 C90 112, 84 110, 80 112 C76 110, 70 112, 64 108 Z" fill="#fff" stroke="#e5e7eb" stroke-width="1.5"/>
+                        <ellipse cx="80" cy="101" rx="6" ry="5" fill="#f9a88a"/>
+                        <path d="M73 120 Q80 126 87 120" stroke="#b91c1c" stroke-width="3" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+
+                <div class="rc-sale-modal-body">
+                    <p class="rc-sale-modal-eyebrow">Season's greetings from Research-Chem.uk</p>
+                    <h2 id="rc-sale-modal-title" class="rc-sale-modal-title">{{ $saleFrontend['name'] }}</h2>
+                    <p class="rc-sale-modal-offer"><span>{{ $saleFrontend['percent'] }}%</span> off everything</p>
+                    <p class="rc-sale-modal-text">
+                        Every peptide vial, SARM and pen kit, applied automatically at checkout. No code needed.
+                    </p>
+
+                    <div class="rc-sale-modal-clock" x-data="saleCountdown" x-show="hasTarget">
+                        <span class="rc-sale-modal-clock-label" x-text="phase === 'upcoming' ? 'Starts in' : 'Ends in'"></span>
+                        <span class="rc-sale-clock">
+                            @foreach(['d' => 'Days', 'h' => 'Hrs', 'm' => 'Min', 's' => 'Sec'] as $k => $label)
+                                <span class="rc-sale-unit"><span class="rc-sale-digits" x-text="parts.{{ $k }}">00</span><small>{{ $label }}</small></span>
+                                @if(!$loop->last)<span class="rc-sale-sep" aria-hidden="true">:</span>@endif
+                            @endforeach
+                        </span>
+                    </div>
+                    <p class="rc-sale-modal-dates">
+                        @if($saleFrontend['startsAt'] && $saleFrontend['state'] === 'upcoming')
+                            Starts <span x-text="dateLabel({{ $saleFrontend['startsAt'] }})"></span>
+                        @endif
+                        @if($saleFrontend['endsAt'])
+                            @if($saleFrontend['startsAt'] && $saleFrontend['state'] === 'upcoming') &middot; @endif
+                            Ends <span x-text="dateLabel({{ $saleFrontend['endsAt'] }})"></span>
+                        @endif
+                    </p>
+
+                    <div class="rc-sale-modal-actions">
+                        @if($saleFrontend['state'] === 'active')
+                            <a href="{{ route('peptides') }}" class="rc-sale-modal-btn" x-ref="primary" @click="close()">Shop the sale</a>
+                            <button type="button" class="rc-sale-modal-link" @click="close()">Maybe later</button>
+                        @else
+                            <button type="button" class="rc-sale-modal-btn" x-ref="primary" @click="close()">Got it, remind me with the countdown</button>
+                        @endif
+                    </div>
+                    <p class="rc-sale-modal-fine">For laboratory research use only. Not for human or veterinary use.</p>
+                </div>
+            </div>
+        </div>
+    @endif
+
     <!-- ── Cookie Consent Banner ── -->
     <div x-show="showCookieBanner && !showAgeGate" x-cloak
          role="dialog" aria-modal="false" aria-label="Cookie consent"
@@ -670,11 +746,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                     <a href="{{ route('legal.privacy-policy') }}" style="color: #0052a3; font-weight: 600;">Privacy Policy</a>
                 </p>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button @click="localStorage.setItem('rc_cookie_consent', 'accepted'); showCookieBanner = false;"
+                    <button @click="localStorage.setItem('rc_cookie_consent', 'accepted'); showCookieBanner = false; window.dispatchEvent(new CustomEvent('rc-cookie-decided'));"
                             style="background: #0052a3; color: #fff; border: none; border-radius: 6px; padding: 9px 20px; font-family: var(--font-heading); font-weight: 700; font-size: 0.85rem; cursor: pointer; flex: 1 1 auto;">
                         Accept All Cookies
                     </button>
-                    <button @click="localStorage.setItem('rc_cookie_consent', 'declined'); showCookieBanner = false;"
+                    <button @click="localStorage.setItem('rc_cookie_consent', 'declined'); showCookieBanner = false; window.dispatchEvent(new CustomEvent('rc-cookie-decided'));"
                             style="background: transparent; color: #0052a3; border: 1.5px solid #0052a3; border-radius: 6px; padding: 9px 20px; font-family: var(--font-heading); font-weight: 700; font-size: 0.85rem; cursor: pointer; flex: 1 1 auto;">
                         Decline Non-Essential
                     </button>

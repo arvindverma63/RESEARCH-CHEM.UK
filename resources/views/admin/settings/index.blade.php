@@ -464,9 +464,11 @@
             </span>
         </div>
 
-        <form action="{{ route('admin.settings.sale') }}" method="POST" class="p-5 space-y-5">
+        <form action="{{ route('admin.settings.sale') }}" method="POST" class="p-5 space-y-5" x-data="saleAdminTimes">
             @csrf
             @method('PUT')
+            {{-- The browser's timezone: the start/end inputs are typed and shown in it (see saleAdminTimes in app.js). --}}
+            <input type="hidden" name="sale_tz" :value="tz" value="{{ old('sale_tz', config('app.timezone')) }}">
 
             <label class="flex items-start gap-3 p-3.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50">
                 <input type="hidden" name="sale_enabled" value="0">
@@ -497,19 +499,30 @@
                 <div>
                     <label for="sale_starts_at" class="block text-xs font-bold text-slate-700 mb-1.5 font-heading">Starts</label>
                     <input type="datetime-local" id="sale_starts_at" name="sale_starts_at"
+                           @if(!old('sale_starts_at') && $sale['starts_at']) data-utc-ms="{{ $sale['starts_at']->getTimestampMs() }}" @endif
                            value="{{ old('sale_starts_at', $sale['starts_at']?->format('Y-m-d\TH:i')) }}" class="{{ $saleInput }}">
                     @error('sale_starts_at')<p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>@enderror
                 </div>
                 <div>
                     <label for="sale_ends_at" class="block text-xs font-bold text-slate-700 mb-1.5 font-heading">Ends</label>
                     <input type="datetime-local" id="sale_ends_at" name="sale_ends_at"
+                           @if(!old('sale_ends_at') && $sale['ends_at']) data-utc-ms="{{ $sale['ends_at']->getTimestampMs() }}" @endif
                            value="{{ old('sale_ends_at', $sale['ends_at']?->format('Y-m-d\TH:i')) }}" class="{{ $saleInput }}">
                     @error('sale_ends_at')<p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>@enderror
                 </div>
             </div>
             <p class="text-[11px] text-slate-500 -mt-2">
-                Times are in the shop's timezone ({{ config('app.timezone') }}; server time now {{ now()->format('d M Y, H:i') }}). Leave the start blank to begin immediately, or the end blank to run until you switch it off.
+                Enter times in your own timezone (<strong x-text="tz">{{ config('app.timezone') }}</strong>); shoppers see a countdown, so it is correct for them wherever they are.
+                Leave the start blank to begin immediately, or the end blank to run until you switch it off.
             </p>
+            @if($sale['starts_at'] || $sale['ends_at'])
+                <p class="text-[11px] text-slate-500 -mt-3">
+                    Saved, in UK time:
+                    @if($sale['starts_at']) starts {{ $sale['starts_at']->setTimezone('Europe/London')->format('D j M Y, H:i') }}@endif
+                    @if($sale['starts_at'] && $sale['ends_at']) &middot; @endif
+                    @if($sale['ends_at']) ends {{ $sale['ends_at']->setTimezone('Europe/London')->format('D j M Y, H:i') }}@endif
+                </p>
+            @endif
 
             <label class="flex items-start gap-3 p-3.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50">
                 <input type="hidden" name="sale_theme" value="0">

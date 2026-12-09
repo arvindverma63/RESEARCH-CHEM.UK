@@ -377,6 +377,69 @@ Alpine.data('saleCountdown', () => ({
     },
 }));
 
+// ── Admin → Settings → Sale: show/enter start & end in the admin's own timezone ──
+Alpine.data('saleAdminTimes', () => ({
+    tz: 'UTC',
+    init() {
+        try {
+            this.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+        } catch (e) {}
+        const pad = (n) => String(n).padStart(2, '0');
+        this.$el.querySelectorAll('input[data-utc-ms]').forEach((input) => {
+            const d = new Date(Number(input.dataset.utcMs));
+            if (!isNaN(d)) {
+                input.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+            }
+        });
+    },
+}));
+
+// ── First-visit sale announcement (once per sale per browser; after the age gate and cookie choice) ──
+Alpine.data('salePopup', () => ({
+    open: false,
+    key: '',
+    init() {
+        if (!SALE) return;
+        this.key = 'rc_sale_popup_' + (SALE.startsAt || SALE.endsAt || SALE.name);
+        let seen = false;
+        try { seen = localStorage.getItem(this.key) === '1'; } catch (e) {}
+        if (seen) return;
+        const ready = () => {
+            try {
+                return !!localStorage.getItem('rc_age_verified') && !!localStorage.getItem('rc_cookie_consent');
+            } catch (e) { return true; }
+        };
+        // Appears 5 seconds after the page loads; for a first visit, not before the age gate and the
+        // cookie choice are done (then at the 5-second mark, or shortly after the choice if that came later).
+        const DELAY_MS = 5000;
+        const show = (minDelay) => {
+            const wait = Math.max(minDelay, DELAY_MS - performance.now());
+            setTimeout(() => { if (ready() && !this.open) this.show(); }, wait);
+        };
+        if (ready()) show(0);
+        window.addEventListener('rc-age-confirmed', () => show(700));
+        window.addEventListener('rc-cookie-decided', () => show(500));
+    },
+    show() {
+        this.open = true;
+        try { localStorage.setItem(this.key, '1'); } catch (e) {}
+        this.$nextTick(() => { const b = this.$refs.primary; if (b) b.focus({ preventScroll: true }); });
+    },
+    close() {
+        this.open = false;
+    },
+    dateLabel(ms) {
+        if (!ms) return '';
+        try {
+            return new Intl.DateTimeFormat('en-GB', {
+                weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London',
+            }).format(new Date(ms)) + ' UK time';
+        } catch (e) {
+            return new Date(ms).toUTCString();
+        }
+    },
+}));
+
 // ── Festive snow: one fixed canvas, pointer-events none, skipped for reduced motion ──
 function startSnow() {
     if (!SALE || !SALE.theme) return;

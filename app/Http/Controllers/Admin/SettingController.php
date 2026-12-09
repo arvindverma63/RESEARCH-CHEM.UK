@@ -236,14 +236,19 @@ class SettingController extends Controller
             'sale_starts_at' => ['nullable', 'date'],
             'sale_ends_at' => ['nullable', 'date', 'after:sale_starts_at'],
             'sale_theme' => ['required', Rule::in(['0', '1'])],
+            'sale_tz' => ['nullable', 'string', 'max:64'],
         ], [
             'sale_name.required' => 'Please give the sale a name, e.g. "Christmas Sale".',
             'sale_percent.between' => 'The discount must be between 1% and 90%.',
             'sale_ends_at.after' => 'The end must be after the start.',
         ]);
 
-        $tz = config('app.timezone');
-        $fmt = fn ($v) => filled($v) ? Carbon::parse($v, $tz)->format('Y-m-d H:i') : '';
+        // The inputs are typed in the admin's browser timezone (sale_tz); store them in the app timezone.
+        $appTz = config('app.timezone');
+        $inputTz = in_array($validated['sale_tz'] ?? '', \DateTimeZone::listIdentifiers(), true)
+            ? $validated['sale_tz']
+            : $appTz;
+        $fmt = fn ($v) => filled($v) ? Carbon::parse($v, $inputTz)->setTimezone($appTz)->format('Y-m-d H:i') : '';
 
         Setting::setMany([
             'sale_enabled' => $validated['sale_enabled'],

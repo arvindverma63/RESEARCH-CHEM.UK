@@ -351,3 +351,126 @@ h1, h2, h3, h4, h5, h6 {
 @media (prefers-reduced-motion: reduce) {
     .rc-snow { display: none !important; }
 }
+
+/* First-visit sale announcement */
+.rc-sale-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.rc-sale-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 20, 40, 0.62);
+}
+.rc-sale-modal-card {
+    position: relative;
+    width: min(460px, 100%);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    font-family: var(--font-heading), Inter, sans-serif;
+}
+.rc-sale-modal-art {
+    display: flex;
+    justify-content: center;
+    padding: 22px 0 6px;
+    background: linear-gradient(160deg, #14532d 0%, #166534 45%, #991b1b 100%);
+    border-radius: 16px 16px 0 0;
+    border-bottom: 3px solid #facc15;
+    position: relative;
+}
+.rc-sale-modal-card.is-festive .rc-sale-modal-art::before {
+    content: "\2744  \2726  \2744  \2726  \2744";
+    position: absolute;
+    top: 8px;
+    left: 0;
+    right: 0;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+}
+.rc-santa { display: block; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25)); }
+.rc-sale-modal-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    z-index: 1;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.rc-sale-modal-close:hover { background: rgba(255, 255, 255, 0.32); }
+.rc-sale-modal-body { padding: 18px 24px 20px; }
+.rc-sale-modal-eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #166534; margin: 0 0 4px; }
+.rc-sale-modal-title { font-size: 1.6rem; font-weight: 900; color: #0f172a; margin: 0; line-height: 1.15; }
+.rc-sale-modal-offer { margin: 6px 0 8px; font-size: 1.05rem; font-weight: 700; color: #334155; }
+.rc-sale-modal-offer span { font-size: 2.4rem; font-weight: 900; color: #b91c1c; line-height: 1; vertical-align: -4px; margin-right: 4px; }
+.rc-sale-modal-text { font-family: Inter, sans-serif; font-size: 0.85rem; color: #475569; line-height: 1.55; margin: 0 0 14px; }
+.rc-sale-modal-clock {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px 8px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #14532d, #991b1b);
+    color: #fff;
+}
+.rc-sale-modal-clock-label { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.rc-sale-modal-dates { font-family: Inter, sans-serif; font-size: 0.72rem; color: #64748b; margin: 8px 0 14px; }
+.rc-sale-modal-actions { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.rc-sale-modal-btn {
+    display: inline-flex;
+    justify-content: center;
+    width: 100%;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #b91c1c;
+    color: #fff !important;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    cursor: pointer;
+}
+.rc-sale-modal-btn:hover { background: #991b1b; }
+.rc-sale-modal-btn:focus-visible, .rc-sale-modal-close:focus-visible, .rc-sale-modal-link:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+.rc-sale-modal-link { border: 0; background: none; color: #475569; font-size: 0.8rem; font-weight: 600; cursor: pointer; padding: 6px; }
+.rc-sale-modal-link:hover { color: #0f172a; text-decoration: underline; }
+.rc-sale-modal-fine { font-family: Inter, sans-serif; font-size: 0.62rem; color: #94a3b8; margin: 12px 0 0; }
+.rc-fade-enter { transition: opacity 0.25s ease, transform 0.25s ease; }
+.rc-fade-from { opacity: 0; }
+.rc-pop-enter { transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.rc-pop-from { opacity: 0; transform: translateY(16px) scale(0.96); }
+@media (prefers-reduced-motion: no-preference) {
+    .rc-sale-modal-card.is-festive .rc-santa { animation: rc-santa-wave 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+}
+@keyframes rc-santa-wave {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-4deg); }
+    40% { transform: rotate(3deg); }
+    60% { transform: rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rc-fade-enter, .rc-pop-enter { transition: none; }
+}
+@media (max-width: 480px) {
+    .rc-sale-modal-body { padding: 14px 18px 16px; }
+    .rc-sale-modal-title { font-size: 1.35rem; }
+    .rc-sale-modal-offer span { font-size: 2rem; }
+}

@@ -4,9 +4,11 @@ namespace App\Providers;
 
 use App\Mail\HostingerApiTransport;
 use App\Models\Setting;
+use App\Services\SaleService;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -37,6 +39,15 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->applyMailSettingsFromDatabase();
+
+        // Site-wide sale (Admin → Settings → Sale & Discount) for price labels, the countdown banner,
+        // the festive theme and the cart JS. Settings are read once per request (SaleService memo).
+        View::composer('*', function ($view) {
+            $view->with('salePercent', SaleService::activePercent());
+        });
+        View::composer('layouts.app', function ($view) {
+            $view->with('saleFrontend', SaleService::frontend());
+        });
     }
 
     /**

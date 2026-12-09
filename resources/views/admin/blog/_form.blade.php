@@ -1,61 +1,20 @@
 {{-- Shared form fields for create & edit blog post --}}
 @php $post ??= new \App\Models\BlogPost; @endphp
 
-{{-- ── Quill CSS ── --}}
-<link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css">
 <style>
-    /* ── Quill Editor ── */
-    #quill-editor-wrap {
-        border: 1px solid #cbd5e1;
-        border-radius: 0.5rem;
-        overflow: hidden;
-        background: #fff;
-    }
-    #quill-editor-wrap:focus-within {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(59,130,246,.25);
+    /* ── TinyMCE wrapper ── */
+    #editor-wrap { border-radius: 0.5rem; }
+    #editor-wrap .tox-tinymce { border: 1px solid #cbd5e1; border-radius: 0.5rem; }
+    #editor-wrap:focus-within .tox-tinymce {
         border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59,130,246,.25);
     }
-    #quill-editor-wrap.has-error {
+    #editor-wrap.has-error .tox-tinymce {
         border-color: #f87171;
         box-shadow: 0 0 0 3px rgba(248,113,113,.2);
     }
-    .ql-toolbar.ql-snow {
-        border: none;
-        border-bottom: 1px solid #e2e8f0;
-        background: #f8fafc;
-        padding: 8px 10px;
-        flex-wrap: wrap;
-    }
-    .ql-container.ql-snow {
-        border: none;
-        font-size: 0.95rem;
-        font-family: inherit;
-        min-height: 400px;
-    }
-    .ql-editor {
-        min-height: 400px;
-        padding: 16px 20px;
-        line-height: 1.75;
-        color: #1e293b;
-    }
-    .ql-editor.ql-blank::before {
-        color: #94a3b8;
-        font-style: italic;
-        font-size: 0.9rem;
-    }
-    .ql-toolbar .ql-formats { margin-right: 10px; }
-    .ql-snow .ql-picker-label { font-size: 0.78rem; }
-    #quill-wordcount {
-        font-size: 0.65rem;
-        color: #94a3b8;
-        padding: 4px 12px;
-        background: #f8fafc;
-        border-top: 1px solid #e2e8f0;
-        text-align: right;
-        font-family: 'JetBrains Mono', monospace;
-    }
+    #blog-body { min-height: 520px; }
 
     /* ── Cover Image Uploader ── */
     #cover-drop-zone {
@@ -81,11 +40,23 @@
     }
     #cover-preview-wrap img {
         width: 100%;
-        height: 180px;
+        aspect-ratio: 16 / 9;
         object-fit: cover;
         border-radius: 0.5rem;
         display: block;
     }
+
+    /* ── Crop modal ── */
+    #crop-modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(15,23,42,.75); }
+    #crop-modal.is-open { display: flex; }
+    #crop-modal .crop-panel { background: #fff; border-radius: 14px; width: 100%; max-width: 980px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+    #crop-modal .crop-stage { flex: 1; min-height: 0; background: #0f172a; height: min(62vh, 560px); }
+    #crop-modal .crop-stage img { display: block; max-width: 100%; }
+    .crop-ratio-btn { font-size: .72rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: #475569; cursor: pointer; }
+    .crop-ratio-btn.is-active { background: #0052a3; border-color: #0052a3; color: #fff; }
+    .crop-tool-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; color: #475569; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .crop-tool-btn:hover, .crop-ratio-btn:hover { border-color: #0052a3; color: #0052a3; }
+    .crop-ratio-btn.is-active:hover { color: #fff; }
 
     /* ── Field label ── */
     .field-label {
@@ -141,83 +112,14 @@
                           class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition resize-none">{{ old('excerpt', $post->excerpt) }}</textarea>
             </div>
 
-            {{-- Body – Quill editor --}}
+            {{-- Body – TinyMCE editor --}}
             <div>
                 <label class="field-label">
                     Body <span class="text-rose-500 normal-case font-normal">*</span>
                 </label>
 
-                <textarea name="body" id="blog-body" class="hidden">{{ old('body', $post->body) }}</textarea>
-
-                <div id="quill-editor-wrap" class="{{ $errors->has('body') ? 'has-error' : '' }}">
-                    <div id="quill-toolbar">
-                        <span class="ql-formats">
-                            <select class="ql-header">
-                                <option value="1">Heading 1</option>
-                                <option value="2">Heading 2</option>
-                                <option value="3">Heading 3</option>
-                                <option value="4">Heading 4</option>
-                                <option selected>Normal</option>
-                            </select>
-                        </span>
-                        <span class="ql-formats">
-                            <select class="ql-font">
-                                <option selected>Default</option>
-                                <option value="serif">Serif</option>
-                                <option value="monospace">Monospace</option>
-                            </select>
-                        </span>
-                        <span class="ql-formats">
-                            <select class="ql-size">
-                                <option value="small">Small</option>
-                                <option selected>Normal</option>
-                                <option value="large">Large</option>
-                                <option value="huge">Huge</option>
-                            </select>
-                        </span>
-                        <span class="ql-formats">
-                            <button class="ql-bold"></button>
-                            <button class="ql-italic"></button>
-                            <button class="ql-underline"></button>
-                            <button class="ql-strike"></button>
-                        </span>
-                        <span class="ql-formats">
-                            <select class="ql-color"></select>
-                            <select class="ql-background"></select>
-                        </span>
-                        <span class="ql-formats">
-                            <button class="ql-script" value="sub"></button>
-                            <button class="ql-script" value="super"></button>
-                        </span>
-                        <span class="ql-formats">
-                            <button class="ql-list" value="ordered"></button>
-                            <button class="ql-list" value="bullet"></button>
-                            <button class="ql-list" value="check"></button>
-                        </span>
-                        <span class="ql-formats">
-                            <button class="ql-indent" value="-1"></button>
-                            <button class="ql-indent" value="+1"></button>
-                        </span>
-                        <span class="ql-formats">
-                            <select class="ql-align"></select>
-                        </span>
-                        <span class="ql-formats">
-                            <button class="ql-blockquote"></button>
-                            <button class="ql-code-block"></button>
-                            <button class="ql-code"></button>
-                        </span>
-                        <span class="ql-formats">
-                            <button class="ql-link"></button>
-                            <button class="ql-image"></button>
-                            <button class="ql-video"></button>
-                            <button class="ql-formula"></button>
-                        </span>
-                        <span class="ql-formats">
-                            <button class="ql-clean"></button>
-                        </span>
-                    </div>
-                    <div id="quill-editor"></div>
-                    <div id="quill-wordcount">0 words · 0 characters</div>
+                <div id="editor-wrap" class="{{ $errors->has('body') ? 'has-error' : '' }}">
+                    <textarea name="body" id="blog-body">{{ old('body', $post->exists ? $post->normalized_body : '') }}</textarea>
                 </div>
 
                 @error('body')
@@ -226,13 +128,10 @@
                     </p>
                 @enderror
 
-                {{-- Size warning (shown via JS when content > 4 MB) --}}
-                <div id="body-size-warning" class="hidden mt-2 flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-800">
-                    <i data-lucide="alert-triangle" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-amber-600"></i>
-                    <span>Content size is <strong data-size></strong> — images pasted directly into the editor embed as base64 and cause 500 errors on upload. Use the <strong>Cover Image</strong> uploader for images instead of pasting them here.</span>
-                </div>
-
-                <p class="mt-1.5 text-xs text-slate-400">Rich HTML is saved. Paste from Word or Docs — formatting is preserved. Do not paste images directly into the editor.</p>
+                <p class="mt-1.5 text-xs text-slate-400">
+                    Tip: type <code class="font-mono text-slate-500">## </code> for a heading, <code class="font-mono text-slate-500">- </code> for a bullet list, <code class="font-mono text-slate-500">1. </code> for a numbered list.
+                    Images dropped or pasted into the editor are uploaded automatically.
+                </p>
             </div>
         </div>
 
@@ -305,7 +204,14 @@
                             <i data-lucide="x" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
-                    <p id="cover-filename" class="mt-2 text-xs text-slate-500 text-center truncate px-2"></p>
+                    <div class="relative flex items-center justify-between gap-2 mt-2 px-1">
+                        <p id="cover-filename" class="text-xs text-slate-500 truncate"></p>
+                        <button type="button" @click="recrop()"
+                                class="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 hover:border-blue-500 hover:text-blue-700 transition">
+                            <i data-lucide="crop" class="w-3.5 h-3.5"></i> Crop
+                        </button>
+                    </div>
+                    <p class="relative mt-1.5 px-1 text-[11px] text-slate-400">Preview shows the 16:9 frame used on the blog.</p>
                 </div>
 
                 {{-- Placeholder (shown when no image) --}}
@@ -314,11 +220,46 @@
                         <i data-lucide="upload-cloud" class="w-6 h-6" style="color:#0052a3;"></i>
                     </div>
                     <p class="text-sm font-semibold text-slate-700 mb-1">Click or drag to upload</p>
-                    <p class="text-xs text-slate-400">PNG, JPG, WebP — max 3 MB</p>
-                    <p class="text-xs text-slate-400">Recommended 1200 × 630 px</p>
+                    <p class="text-xs text-slate-400">PNG, JPG, WebP — any size</p>
+                    <p class="text-xs text-slate-400">You can crop it after choosing</p>
                 </div>
             </div>
 
+        </div>
+
+        {{-- Crop modal --}}
+        <div id="crop-modal" role="dialog" aria-modal="true" aria-labelledby="crop-title">
+            <div class="crop-panel">
+                <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-200">
+                    <div>
+                        <h3 id="crop-title" class="text-sm font-bold text-slate-800">Crop cover image</h3>
+                        <p class="text-xs text-slate-500">Drag to move, scroll or pinch to zoom. The blog shows covers at 16:9.</p>
+                    </div>
+                    <button type="button" class="crop-tool-btn" data-crop-cancel title="Close">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="crop-stage"><img id="crop-image" src="" alt="Image to crop"></div>
+                <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-t border-slate-200">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" class="crop-ratio-btn is-active" data-ratio="1.7777778">16:9 Blog</button>
+                        <button type="button" class="crop-ratio-btn" data-ratio="1.9047619">1.91:1 Social</button>
+                        <button type="button" class="crop-ratio-btn" data-ratio="1.3333333">4:3</button>
+                        <button type="button" class="crop-ratio-btn" data-ratio="1">1:1</button>
+                        <button type="button" class="crop-ratio-btn" data-ratio="NaN">Free</button>
+                        <span class="w-px h-6 bg-slate-200 mx-1"></span>
+                        <button type="button" class="crop-tool-btn" data-crop-action="zoomOut" title="Zoom out"><i data-lucide="zoom-out" class="w-4 h-4"></i></button>
+                        <button type="button" class="crop-tool-btn" data-crop-action="zoomIn" title="Zoom in"><i data-lucide="zoom-in" class="w-4 h-4"></i></button>
+                        <button type="button" class="crop-tool-btn" data-crop-action="rotate" title="Rotate 90°"><i data-lucide="rotate-cw" class="w-4 h-4"></i></button>
+                        <button type="button" class="crop-tool-btn" data-crop-action="flip" title="Flip horizontally"><i data-lucide="flip-horizontal" class="w-4 h-4"></i></button>
+                        <button type="button" class="crop-tool-btn" data-crop-action="reset" title="Reset"><i data-lucide="refresh-ccw" class="w-4 h-4"></i></button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" data-crop-cancel class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 border border-slate-200 hover:bg-slate-50">Cancel</button>
+                        <button type="button" id="crop-apply" class="px-4 py-2 rounded-lg text-sm font-semibold text-white" style="background:#0052a3;">Apply crop</button>
+                    </div>
+                </div>
+            </div>
         </div>
 
         {{-- POST DETAILS --}}
@@ -408,15 +349,22 @@
     </div>{{-- / RIGHT SIDEBAR --}}
 </div>
 
-{{-- ── Quill + KaTeX JS ── --}}
-<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+{{-- ── TinyMCE (self-hosted GPL build via jsDelivr, no API key) ── --}}
+<script src="https://cdn.jsdelivr.net/npm/tinymce@7.6.1/tinymce.min.js" referrerpolicy="origin"></script>
+<script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
 
 <script>
 /* ── Cover image drag-and-drop uploader (Alpine component) ── */
 function coverUploader() {
     return {
+        cropper: null,
+        sourceUrl: null,
+        sourceName: 'cover',
+        pendingFile: null,
+        ratio: 16 / 9,
+        flipX: 1,
         init() {
+            this.bindCropControls();
             const zone = document.getElementById('cover-drop-zone');
             zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag-over'); });
             zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
@@ -433,111 +381,234 @@ function coverUploader() {
                 const img  = document.getElementById('cover-preview-img');
                 const wrap = document.getElementById('cover-preview-wrap');
                 const ph   = document.getElementById('cover-placeholder');
-                img.src = '{{ $post->cover_url }}';
-                document.getElementById('cover-filename').textContent = '{{ basename($post->cover_image) }}';
+                img.src = @json($post->cover_url);
+                document.getElementById('cover-filename').textContent = @json(basename($post->cover_image));
                 wrap.classList.remove('hidden');
                 ph.classList.add('hidden');
+                this.sourceUrl  = @json($post->cover_url);
+                this.sourceName = @json(pathinfo($post->cover_image, PATHINFO_FILENAME));
             }
             @endif
         },
         handleFile(file) {
             if (!file || !file.type.startsWith('image/')) return;
-            if (file.size > 3 * 1024 * 1024) {
-                alert('Image is too large. Maximum size is 3 MB.');
+            if (file.size > 25 * 1024 * 1024) {
+                alert('Image is too large. Please choose an image under 25 MB.');
                 return;
             }
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                document.getElementById('cover-preview-img').src = e.target.result;
-                document.getElementById('cover-filename').textContent = file.name;
-                document.getElementById('cover-preview-wrap').classList.remove('hidden');
-                document.getElementById('cover-placeholder').classList.add('hidden');
-
-                // Transfer file to real input
-                const dt = new DataTransfer();
-                dt.items.add(file);
-                document.getElementById('cover-file-input').files = dt.files;
-
-                if (window.lucide) window.lucide.createIcons();
+            if (this.sourceUrl && this.sourceUrl.startsWith('blob:')) URL.revokeObjectURL(this.sourceUrl);
+            this.sourceUrl  = URL.createObjectURL(file);
+            this.sourceName = file.name;
+            this.pendingFile = file;
+            this.setPreview(this.sourceUrl, file.name);
+            this.setInputFile(file);
+            this.openCropper();
+        },
+        recrop() {
+            if (this.sourceUrl) this.openCropper();
+        },
+        setPreview(src, name) {
+            document.getElementById('cover-preview-img').src = src;
+            document.getElementById('cover-filename').textContent = name;
+            document.getElementById('cover-preview-wrap').classList.remove('hidden');
+            document.getElementById('cover-placeholder').classList.add('hidden');
+            if (window.lucide) window.lucide.createIcons();
+        },
+        setInputFile(file) {
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            document.getElementById('cover-file-input').files = dt.files;
+        },
+        openCropper() {
+            const modal = document.getElementById('crop-modal');
+            const img   = document.getElementById('crop-image');
+            if (this.cropper) { this.cropper.destroy(); this.cropper = null; }
+            modal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+            if (window.lucide) window.lucide.createIcons();
+            img.onload = () => {
+                this.cropper = new Cropper(img, {
+                    aspectRatio: this.ratio,
+                    viewMode: 1,
+                    dragMode: 'move',
+                    autoCropArea: 1,
+                    background: false,
+                    responsive: true,
+                    checkOrientation: true,
+                });
             };
-            reader.readAsDataURL(file);
+            img.src = this.sourceUrl;
+        },
+        closeCropper() {
+            if (this.cropper) { this.cropper.destroy(); this.cropper = null; }
+            document.getElementById('crop-modal').classList.remove('is-open');
+            document.body.style.overflow = '';
+        },
+        cancelCrop() {
+            if (this.pendingFile && this.pendingFile.size > 5 * 1024 * 1024) {
+                alert('This image is over 5 MB. Click "Apply crop" so it is resized and compressed before upload.');
+                return;
+            }
+            this.pendingFile = null;
+            this.closeCropper();
+        },
+        applyCrop() {
+            if (!this.cropper) return;
+            const canvas = this.cropper.getCroppedCanvas({
+                maxWidth: 2000,
+                maxHeight: 2000,
+                fillColor: '#ffffff',
+                imageSmoothingEnabled: true,
+                imageSmoothingQuality: 'high',
+            });
+            const base = (this.sourceName || 'cover').replace(/\.[^.]+$/, '');
+            const done = (blob, ext, type) => {
+                const file = new File([blob], base + '-cropped.' + ext, { type });
+                this.setInputFile(file);
+                this.setPreview(URL.createObjectURL(blob), file.name + ' · ' + canvas.width + '×' + canvas.height);
+                this.pendingFile = null;
+                this.closeCropper();
+            };
+            canvas.toBlob((blob) => {
+                if (blob && blob.type === 'image/webp') return done(blob, 'webp', 'image/webp');
+                canvas.toBlob((jpg) => done(jpg, 'jpg', 'image/jpeg'), 'image/jpeg', 0.9);
+            }, 'image/webp', 0.88);
+        },
+        bindCropControls() {
+            const modal = document.getElementById('crop-modal');
+            modal.querySelectorAll('[data-crop-cancel]').forEach(b => b.addEventListener('click', () => this.cancelCrop()));
+            modal.addEventListener('click', (e) => { if (e.target === modal) this.cancelCrop(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('is-open')) this.cancelCrop(); });
+            document.getElementById('crop-apply').addEventListener('click', () => this.applyCrop());
+            modal.querySelectorAll('[data-ratio]').forEach(btn => btn.addEventListener('click', () => {
+                modal.querySelectorAll('[data-ratio]').forEach(b => b.classList.toggle('is-active', b === btn));
+                this.ratio = parseFloat(btn.dataset.ratio);
+                if (this.cropper) this.cropper.setAspectRatio(this.ratio);
+            }));
+            modal.querySelectorAll('[data-crop-action]').forEach(btn => btn.addEventListener('click', () => {
+                if (!this.cropper) return;
+                const a = btn.dataset.cropAction;
+                if (a === 'zoomIn') this.cropper.zoom(0.1);
+                if (a === 'zoomOut') this.cropper.zoom(-0.1);
+                if (a === 'rotate') this.cropper.rotate(90);
+                if (a === 'flip') { this.flipX = -(this.flipX || 1); this.cropper.scaleX(this.flipX); }
+                if (a === 'reset') { this.flipX = 1; this.cropper.reset(); }
+            }));
         },
         clearImage() {
             document.getElementById('cover-preview-img').src = '';
             document.getElementById('cover-preview-wrap').classList.add('hidden');
             document.getElementById('cover-placeholder').classList.remove('hidden');
             document.getElementById('cover-file-input').value = '';
+            this.sourceUrl = null;
+            this.pendingFile = null;
             if (window.lucide) window.lucide.createIcons();
         }
     };
 }
 
 (function () {
-    /* ── Init Quill ── */
-    const quill = new Quill('#quill-editor', {
-        theme: 'snow',
-        modules: {
-            toolbar: '#quill-toolbar',
-            history: { delay: 1000, maxStack: 200 },
-        },
-        placeholder: 'Write your article here…',
-        bounds: '#quill-editor-wrap',
-    });
-
-    /* ── Seed from hidden textarea ── */
     const hiddenTA = document.getElementById('blog-body');
-    const initial  = hiddenTA.value.trim();
-    if (initial) quill.clipboard.dangerouslyPasteHTML(initial);
+    const csrf = document.querySelector('meta[name="csrf-token"]')?.content
+        || document.querySelector('input[name="_token"]')?.value || '';
+    let editor = null;
+    const editorText = () => {
+        if (editor && editor.initialized) return editor.getContent({ format: 'text' }).trim();
+        return new DOMParser().parseFromString(hiddenTA.value, 'text/html').body.textContent.trim();
+    };
 
-    /* ── Sync hidden textarea ── */
-    function syncBody() {
-        hiddenTA.value = quill.getSemanticHTML
-            ? quill.getSemanticHTML()
-            : quill.root.innerHTML;
-    }
-    quill.on('text-change', syncBody);
-
-    /* ── Word / char count ── */
-    const wordBar = document.getElementById('quill-wordcount');
-    quill.on('text-change', function () {
-        const text  = quill.getText().trim();
-        const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
-        const chars = text.length;
-        wordBar.textContent = words + ' word' + (words !== 1 ? 's' : '') + ' · ' + chars + ' character' + (chars !== 1 ? 's' : '');
+    tinymce.init({
+        selector: '#blog-body',
+        license_key: 'gpl',
+        height: 620,
+        menubar: 'edit view insert format table tools',
+        plugins: 'advlist autolink lists link image charmap preview anchor searchreplace visualblocks code fullscreen insertdatetime media table wordcount codesample autoresize quickbars',
+        toolbar: 'undo redo | blocks | bold italic underline strikethrough | forecolor backcolor | bullist numlist outdent indent | alignleft aligncenter alignright | link image media table codesample blockquote | removeformat code fullscreen preview',
+        toolbar_sticky: true,
+        toolbar_mode: 'sliding',
+        min_height: 520,
+        max_height: 1100,
+        autoresize_bottom_margin: 40,
+        block_formats: 'Paragraph=p; Heading 2=h2; Heading 3=h3; Heading 4=h4; Quote=blockquote; Code=pre',
+        quickbars_selection_toolbar: 'bold italic | quicklink h2 h3 blockquote',
+        quickbars_insert_toolbar: false,
+        text_patterns: [
+            { start: '#', format: 'h2', trigger: 'space' },
+            { start: '##', format: 'h2', trigger: 'space' },
+            { start: '###', format: 'h3', trigger: 'space' },
+            { start: '####', format: 'h4', trigger: 'space' },
+            { start: '>', format: 'blockquote', trigger: 'space' },
+            { start: '-', cmd: 'InsertUnorderedList', trigger: 'space' },
+            { start: '*', cmd: 'InsertUnorderedList', trigger: 'space' },
+            { start: '1.', cmd: 'InsertOrderedList', trigger: 'space' },
+            { start: '---', replacement: '<hr/>' },
+            { start: '**', end: '**', format: 'bold' },
+            { start: '*', end: '*', format: 'italic' },
+            { start: '`', end: '`', format: 'code' },
+        ],
+        branding: false,
+        promotion: false,
+        statusbar: true,
+        elementpath: false,
+        placeholder: 'Write your article here…',
+        convert_urls: false,
+        entity_encoding: 'raw',
+        image_caption: true,
+        image_advtab: false,
+        image_dimensions: false,
+        automatic_uploads: true,
+        paste_data_images: true,
+        images_file_types: 'jpeg,jpg,png,webp,gif',
+        images_upload_handler: (blobInfo, progress) => new Promise((resolve, reject) => {
+            const fd = new FormData();
+            fd.append('file', blobInfo.blob(), blobInfo.filename());
+            fetch(@json(route('admin.blog.upload-image')), {
+                method: 'POST',
+                headers: { 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json' },
+                body: fd,
+                credentials: 'same-origin',
+            })
+            .then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(j.message || ('Upload failed (' + r.status + ')'))))
+            .then(j => resolve(j.location))
+            .catch(err => reject({ message: String(err), remove: true }));
+        }),
+        content_style: `
+            body { font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; font-size: 16px; line-height: 1.8; color: #1e293b; max-width: 760px; margin: 24px auto; padding: 0 20px; }
+            h2 { font-size: 1.6rem; font-weight: 800; color: #0b1f44; margin: 1.6em 0 .5em; letter-spacing: -.01em; }
+            h3 { font-size: 1.25rem; font-weight: 700; color: #0b1f44; margin: 1.4em 0 .4em; }
+            h4 { font-size: 1.05rem; font-weight: 700; color: #0b1f44; }
+            a { color: #0052a3; }
+            blockquote { border-left: 4px solid #0052a3; background: #f1f6fd; margin: 1.2em 0; padding: .8em 1.2em; color: #334155; }
+            img { max-width: 100%; height: auto; border-radius: 8px; }
+            figure.image { margin: 1.5em 0; text-align: center; }
+            figure.image figcaption { font-size: .85rem; color: #64748b; margin-top: .5em; }
+            table { border-collapse: collapse; width: 100%; }
+            table td, table th { border: 1px solid #e2e8f0; padding: .5rem .75rem; }
+            pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; }
+        `,
+        setup: (ed) => {
+            editor = ed;
+            ed.on('input change keyup SetContent', () => { ed.save(); updateSEO(); });
+            ed.on('focus', () => document.getElementById('editor-wrap').classList.remove('has-error'));
+        },
     });
-
-    /* ── Warn when body is very large (embedded base64 images) ── */
-    const bodySizeWarn = document.getElementById('body-size-warning');
-    function checkBodySize() {
-        const bytes = new Blob([hiddenTA.value]).size;
-        const mb    = bytes / 1024 / 1024;
-        if (bodySizeWarn) {
-            bodySizeWarn.classList.toggle('hidden', mb < 4);
-            bodySizeWarn.querySelector('[data-size]').textContent = mb.toFixed(1) + ' MB';
-        }
-    }
-    quill.on('text-change', function() { syncBody(); checkBodySize(); });
 
     /* ── Validate on submit ── */
     const form = hiddenTA.closest('form');
     if (form) {
         form.addEventListener('submit', function (e) {
-            syncBody();
-            const plain = quill.getText().trim();
-            const wrap  = document.getElementById('quill-editor-wrap');
-            if (!plain) {
+            if (editor) editor.save();
+            const wrap = document.getElementById('editor-wrap');
+            if (!editorText()) {
                 e.preventDefault();
                 wrap.classList.add('has-error');
-                quill.focus();
+                if (editor) editor.focus();
                 wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
-            wrap.classList.remove('has-error');
-            // Block submit if content exceeds 10 MB
-            const bytes = new Blob([hiddenTA.value]).size;
-            if (bytes > 10 * 1024 * 1024) {
+            if (editor && editor.getBody().querySelector('img[src^="blob:"], img[src^="data:"]')) {
                 e.preventDefault();
-                alert('Your post content is ' + (bytes/1024/1024).toFixed(1) + ' MB — too large to upload. Remove any images pasted directly into the editor and use the cover image uploader instead.');
+                alert('An image is still uploading. Please wait a moment and try again.');
             }
         });
     }
@@ -608,15 +679,12 @@ function coverUploader() {
         document.getElementById('serp-title').textContent =
             tVal || (postTitle ? postTitle.value.trim() : '') || 'Post title…';
         document.getElementById('serp-desc').textContent =
-            dVal || quill.getText().trim().slice(0, 160) || 'Meta description will appear here…';
+            dVal || editorText().slice(0, 160) || 'Meta description will appear here…';
     }
 
     if (metaTitle) metaTitle.addEventListener('input', updateSEO);
     if (metaDesc)  metaDesc.addEventListener('input',  updateSEO);
     if (postTitle) postTitle.addEventListener('input', updateSEO);
-    quill.on('text-change', updateSEO);
     updateSEO();
-
-    window.addEventListener('beforeunload', syncBody);
 })();
 </script>

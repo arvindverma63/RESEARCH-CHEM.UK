@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Buy Peptide Vials UK — BPC-157, TB-500, Retatrutide | Research-Chem.uk')
+@section('title', 'Buy Peptide Vials UK – BPC-157, TB-500 | Research-Chem.uk')
 @section('meta_description', $content['pageSubtitle'] ?? 'Lyophilised peptide vials for laboratory research. Batch documentation is available. Orders are shipped next working day.')
 
 @section('json_ld')
@@ -172,7 +172,13 @@
                     </div>
 
                     <div style="margin-bottom: 8px;">
-                        <span class="vial-price">{{ $vial['price'] }}</span>
+                        @if($salePercent)
+                            <span class="sale-was">{{ $vial['price'] }}</span>
+                            <span class="vial-price sale-now">{{ \App\Services\SaleService::priceLabel($vial['price']) }}</span>
+                            <span class="sale-pill">-{{ $salePercent }}%</span>
+                        @else
+                            <span class="vial-price">{{ $vial['price'] }}</span>
+                        @endif
                     </div>
 
                     <!-- Two Action Buttons -->
@@ -229,11 +235,6 @@
 
                         <div x-show="chemOpen" x-cloak x-collapse
                              style="background-color: #f4f8ff; border: 1px solid #c8daf5; border-radius: 4px; padding: 8px 10px; margin-bottom: 6px;">
-                            @if(!empty($vial['chemDesc']))
-                                <p style="font-size: 0.6rem; color: #2a3a50; line-height: 1.55; margin: 0 0 7px; font-style: italic;">
-                                    {{ $vial['chemDesc'] }}
-                                </p>
-                            @endif
                             <table style="width: 100%; border-collapse: collapse; font-size: 0.58rem;">
                                 <tbody>
                                     @if(!empty($vial['cas']))

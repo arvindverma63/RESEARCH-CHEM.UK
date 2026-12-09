@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Buy SARMs UK — MK-677, RAD-140, LGD-4033, YK-11 | Research-Chem.uk')
+@section('title', 'Buy SARMs UK – MK-677, RAD-140, LGD-4033 | Research-Chem.uk')
 @section('meta_description', $content['pageSubtitle'] ?? 'Buy SARMs UK. MK-677 Ibutamoren, RAD-140 Testolone, YK-11, LGD-4033 Ligandrol, MK-2866 Ostarine, GW-501516 Cardarine. 60ml liquid, HPLC-verified, COA included. UK dispatched.')
 
 @section('json_ld')
@@ -174,7 +174,13 @@
 
                     <!-- Price -->
                     <div style="margin-bottom: 10px;">
-                        <span class="sarms-price">{{ $sarm['price'] }}</span>
+                        @if($salePercent)
+                            <span class="sale-was">{{ $sarm['price'] }}</span>
+                            <span class="sarms-price sale-now">{{ \App\Services\SaleService::priceLabel($sarm['price']) }}</span>
+                            <span class="sale-pill">-{{ $salePercent }}%</span>
+                        @else
+                            <span class="sarms-price">{{ $sarm['price'] }}</span>
+                        @endif
                     </div>
 
                     <!-- Two Action Buttons -->
@@ -231,11 +237,6 @@
 
                         <div x-show="chemOpen" x-cloak x-collapse
                              style="background-color: #f4f8ff; border: 1px solid #c8daf5; border-radius: 4px; padding: 8px 10px; margin-bottom: 6px;">
-                            @if(!empty($sarm['chemDesc']))
-                                <p style="font-size: 0.6rem; color: #2a3a50; line-height: 1.55; margin: 0 0 7px; font-style: italic;">
-                                    {{ $sarm['chemDesc'] }}
-                                </p>
-                            @endif
                             <table style="width: 100%; border-collapse: collapse; font-size: 0.58rem;">
                                 <tbody>
                                     @if(!empty($sarm['cas']))

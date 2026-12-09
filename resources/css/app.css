@@ -5,6 +5,8 @@
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
+/* The SEO audit folder (reports, tools) is not site code — keep its text out of the class scan. */
+@source not '../../research-chem.uk-audit';
 
 :root {
     --primary: #0052a3;
@@ -233,4 +235,119 @@ h1, h2, h3, h4, h5, h6 {
 }
 .btn-secondary-details-kit:hover {
     background-color: #f0f7ff !important;
+}
+
+/* ── Site-wide sale (Admin → Settings → Sale & Discount) ── */
+.sale-was {
+    color: #94a3b8;
+    text-decoration: line-through;
+    font-weight: 600;
+    font-size: 0.8em;
+    margin-right: 4px;
+}
+.sale-now { color: #b91c1c !important; }
+.sale-pill {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #b91c1c;
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    vertical-align: middle;
+}
+.pen-tier-price .sale-was { display: block; margin: 0; font-size: 0.72em; }
+
+/* Countdown banner */
+.rc-sale-banner {
+    position: relative;
+    z-index: 41;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(90deg, #0f3d2e 0%, #14532d 35%, #991b1b 65%, #7f1d1d 100%);
+    font-family: var(--font-heading), Inter, sans-serif;
+    border-bottom: 2px solid #facc15;
+}
+.rc-sale-banner.is-plain { background: #111827; }
+.rc-sale-banner::before {
+    /* Fairy-light string along the top edge (static; no animation cost) */
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, #facc15 0 10px, transparent 10px 22px, #f87171 22px 32px, transparent 32px 44px, #86efac 44px 54px, transparent 54px 66px);
+    opacity: 0.9;
+}
+.rc-sale-inner {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 9px 16px 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 14px;
+    text-align: center;
+}
+.rc-sale-title { font-weight: 800; font-size: 0.9rem; letter-spacing: 0.01em; }
+.rc-sale-title .rc-sale-pct { color: #fde047; }
+.rc-sale-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.9; }
+.rc-sale-clock { display: inline-flex; align-items: flex-start; gap: 4px; font-variant-numeric: tabular-nums; }
+.rc-sale-unit { display: inline-flex; flex-direction: column; align-items: center; min-width: 30px; }
+.rc-sale-digits {
+    background: #fff;
+    color: #991b1b;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-weight: 800;
+    font-size: 0.95rem;
+    line-height: 1;
+    padding: 5px 5px 4px;
+    border-radius: 4px;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+}
+.rc-sale-unit small { font-size: 0.52rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; opacity: 0.85; }
+.rc-sale-sep { font-weight: 800; padding-top: 3px; opacity: 0.8; }
+.rc-sale-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #facc15;
+    color: #422006;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+}
+.rc-sale-cta:hover { background: #fde047; }
+.rc-sale-banner.is-festive .rc-sale-title::before { content: "\2744\FE0F  "; }
+.rc-sale-banner.is-festive .rc-sale-title::after { content: "  \1F384"; }
+@media (prefers-reduced-motion: no-preference) {
+    .rc-sale-banner.is-festive .rc-sale-cta { animation: rc-sale-glow 2.4s ease-in-out infinite; }
+}
+@keyframes rc-sale-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.0); }
+    50% { box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.35); }
+}
+@media (max-width: 480px) {
+    .rc-sale-inner { padding: 8px 10px 7px; gap: 5px 10px; }
+    .rc-sale-title { font-size: 0.8rem; width: 100%; }
+    .rc-sale-unit { min-width: 26px; }
+    .rc-sale-digits { font-size: 0.85rem; }
+}
+
+/* Falling snow canvas: never blocks clicks */
+.rc-snow {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 60;
+}
+@media (prefers-reduced-motion: reduce) {
+    .rc-snow { display: none !important; }
 }

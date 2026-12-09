@@ -95,7 +95,7 @@
 
         <!-- Orders Table -->
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs min-w-[720px]">
+            <table class="w-full text-left text-xs min-w-[820px]">
                 <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-mono uppercase tracking-wider font-semibold">
                     <tr>
                         <th class="py-3 px-4">Order Ref / Date</th>
@@ -104,6 +104,7 @@
                         <th class="py-3 px-4">Total Amount</th>
                         <th class="py-3 px-4">Payment</th>
                         <th class="py-3 px-4">Status</th>
+                        <th class="py-3 px-4">Emails</th>
                         <th class="py-3 px-4 text-right">Actions</th>
                     </tr>
                 </thead>
@@ -169,6 +170,19 @@
                                 </span>
                             </td>
 
+                            <!-- Notification emails -->
+                            <td class="py-3.5 px-4">
+                                <div class="flex flex-col items-start gap-1">
+                                    @foreach(['admin' => 'Admin', 'customer' => 'Customer'] as $mailType => $mailLabel)
+                                        @php $mail = $order->mailStatus($mailType); @endphp
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border whitespace-nowrap {{ $mail['class'] }} {{ $mail['error'] ? 'cursor-help' : '' }}"
+                                              title="{{ $mailLabel }} email: {{ $mail['label'] }}{{ $mail['at'] ? ' · ' . $mail['at']->format('d M Y, H:i') : '' }}{{ $mail['error'] ? ' — ' . $mail['error'] : '' }}">
+                                            {{ $mailLabel }}: {{ $mail['label'] }}
+                                        </span>
+                                    @endforeach
+                                </div>
+                            </td>
+
                             <!-- Actions -->
                             <td class="py-3.5 px-4 text-right">
                                 <div class="flex items-center justify-end gap-2">
@@ -188,7 +202,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="py-12 text-center text-slate-500 font-sans">
+                            <td colspan="8" class="py-12 text-center text-slate-500 font-sans">
                                 <i data-lucide="package-search" class="w-10 h-10 mx-auto text-slate-300 mb-2"></i>
                                 <p class="text-sm font-semibold">No orders found matching criteria.</p>
                                 <p class="text-xs text-slate-400 mt-1">Try selecting a different filter or clearing search.</p>

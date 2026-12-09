@@ -61,6 +61,11 @@
 </script>
 @endsection
 
+@push('head')
+{{-- The hero image is the homepage's largest element (LCP): start downloading it before the stylesheet and scripts. --}}
+<link rel="preload" as="image" href="/assets/images/hero-lab-bg-2.webp" type="image/webp" fetchpriority="high">
+@endpush
+
 @section('content')
 <main>
     <!-- ── STATIC HERO ── -->
@@ -68,7 +73,7 @@
 
         <!-- ── Background Image with Brand-Blue Overlay ── -->
         <div class="absolute inset-0 z-0 pointer-events-none">
-            <img src="/assets/images/hero-lab-bg-2.jpg"
+            <img src="/assets/images/hero-lab-bg-2.webp"
                  alt=""
                  aria-hidden="true"
                  width="1200"

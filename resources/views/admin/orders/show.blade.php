@@ -87,6 +87,9 @@
                                     </td>
                                     <td class="py-3 px-4 text-center font-mono font-medium text-slate-700">
                                         £{{ number_format($unitPrice, 2) }}
+                                        @if(isset($item['sale_price']) && (int) $item['sale_price'] < (int) ($item['price'] ?? 0))
+                                            <span class="block text-[10px] font-bold text-emerald-600">sale £{{ number_format($item['sale_price'] / 100, 2) }}</span>
+                                        @endif
                                     </td>
                                     <td class="py-3 px-4 text-center font-mono font-bold text-slate-900">
                                         {{ $qty }}
@@ -179,6 +182,46 @@
                         Update Order Status
                     </button>
                 </form>
+            </div>
+
+            <!-- Notification Emails -->
+            <div class="bg-white rounded-lg border border-slate-200 shadow-xs p-5">
+                <h3 class="font-bold text-sm text-slate-900 font-heading mb-3 flex items-center gap-2">
+                    <i data-lucide="mail-check" class="w-4 h-4 text-blue-600"></i>
+                    <span>Notifications</span>
+                </h3>
+
+                <div class="space-y-3">
+                    @foreach(['admin' => 'Admin notification', 'customer' => 'Customer confirmation'] as $mailType => $mailLabel)
+                        @php $mail = $order->mailStatus($mailType); @endphp
+                        <div class="rounded-md border border-slate-200 p-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-slate-800">{{ $mailLabel }}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border {{ $mail['class'] }}">{{ $mail['label'] }}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-500 mt-1 font-sans">
+                                @if($mail['status'] === 'unknown')
+                                    No delivery record (order placed before email tracking).
+                                @else
+                                    {{ $mail['status'] === 'sent' ? 'Sent' : 'Attempted' }} {{ $mail['at']?->format('d M Y, H:i:s') }}
+                                    · to {{ $mailType === 'admin' ? (config('mail.admin_address') ?: 'no admin address set') : $order->customer_email }}
+                                @endif
+                            </div>
+                            @if($mail['error'])
+                                <div class="mt-2 text-[11px] text-rose-700 bg-rose-50 border border-rose-200 rounded-sm p-2 font-mono break-words">{{ $mail['error'] }}</div>
+                            @endif
+                            <form action="{{ route('admin.orders.resend-mail', $order->id) }}" method="POST" class="mt-2"
+                                  onsubmit="this.querySelector('button').disabled = true; this.querySelector('button span').textContent = 'Sending…';">
+                                @csrf
+                                <input type="hidden" name="type" value="{{ $mailType }}">
+                                <button type="submit" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-300 bg-white text-slate-700 text-[11px] font-bold hover:bg-slate-50 disabled:opacity-60">
+                                    <i data-lucide="send" class="w-3 h-3"></i>
+                                    <span>{{ $mail['status'] === 'sent' ? 'Resend email' : 'Send email' }}</span>
+                                </button>
+                            </form>
+                        </div>
+                    @endforeach
+                </div>
             </div>
 
             <!-- 2. Customer Delivery Address -->

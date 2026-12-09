@@ -1,17 +1,17 @@
 {
   "meta": {
     "title": "Terms & Conditions | Research-Chem.uk",
-    "description": "Terms and conditions for purchasing laboratory research compounds from Research-Chem.uk. All sales are strictly B2B for in-vitro laboratory research purposes only."
+    "description": "Terms and conditions for buying laboratory research compounds from Research-Chem.uk. Products are supplied strictly for in-vitro laboratory research only."
   },
   "hero": {
     "heading": "Terms & Conditions",
-    "updated": "18 September 2026"
+    "updated": "3 December 2026"
   },
   "sections": [
     {
       "id": "s1",
       "heading": "1. Acceptance of Terms",
-      "body": "By placing an order with Research-Chem.uk, operated by Paul Stromberg, sole trader, trading as Research-Chem.uk, registered in England and Wales, you confirm that you have read, understood, and agree to be bound by these Terms and Conditions in their entirety. If you do not agree, you must not place an order."
+      "body": "By placing an order with Research-Chem.uk, a trading name of Paul Stromberg, a sole trader based in Abergavenny, Wales, United Kingdom, you confirm that you have read, understood, and agree to be bound by these Terms and Conditions in their entirety. If you do not agree, you must not place an order."
     },
     {
       "id": "s2",
@@ -36,17 +36,17 @@
     {
       "id": "s6",
       "heading": "6. Pricing and Payment",
-      "body": "All prices are displayed in pounds sterling (GBP) and are inclusive of any applicable taxes unless otherwise stated. Research-Chem.uk reserves the right to amend prices at any time without prior notice. Payment must be made in full at the time of ordering. We accept payment via open banking transfer through our secure checkout. Orders will not be dispatched until payment has been confirmed."
+      "body": "All prices are displayed in pounds sterling (GBP) and are inclusive of any applicable taxes unless otherwise stated. Research-Chem.uk reserves the right to amend prices at any time without prior notice. Payment must be made in full at the time of ordering. The payment options available for your order are shown at checkout, including UK bank transfer. Orders will not be dispatched until payment has been confirmed."
     },
     {
       "id": "s7",
       "heading": "7. Dispatch and Delivery",
-      "body": "Research-Chem.uk aims to ship all orders next working day after confirmed payment. Delivery is available to addresses within the United Kingdom only. Estimated delivery timescales are provided for guidance only and do not constitute a guarantee. Research-Chem.uk accepts no liability for delays caused by third-party couriers, adverse weather, or other circumstances beyond our reasonable control."
+      "body": "Research-Chem.uk aims to ship all orders by Royal Mail Tracked the next working day after confirmed payment. Full details are in our Shipping Policy. Delivery is available to addresses within the United Kingdom only. Estimated delivery timescales are provided for guidance only and do not constitute a guarantee. Research-Chem.uk accepts no liability for delays caused by third-party couriers, adverse weather, or other circumstances beyond our reasonable control."
     },
     {
       "id": "s8",
       "heading": "8. Refunds and Returns",
-      "body": "Due to the sensitive nature of laboratory-grade compounds and batch purity requirements, all sales are final. No returns, exchanges, or refunds are accepted once an order has been dispatched. Please refer to our Refund & Returns Policy for full details."
+      "body": "Due to the sensitive nature of laboratory-grade compounds and batch purity requirements, all sales are final. No returns, exchanges, or refunds are accepted once an order has been dispatched. Please refer to our Refund & Returns Policy for full details. If an order arrives damaged or incorrect, please notify us within 48 hours of receipt, as set out in the Refund & Returns Policy."
     },
     {
       "id": "s9",
@@ -56,7 +56,7 @@
     {
       "id": "s10",
       "heading": "10. Limitation of Liability",
-      "body": "To the fullest extent permitted by law, Research-Chem.uk's total liability to the buyer for any claim arising out of or in connection with these Terms shall not exceed the total value of the order to which the claim relates. Research-Chem.uk shall not be liable for any indirect, consequential, special, or punitive damages of any kind."
+      "body": "To the fullest extent permitted by law, Research-Chem.uk's total liability to the buyer for any claim arising out of or in connection with these Terms shall not exceed the total value of the order to which the claim relates. Research-Chem.uk shall not be liable for any indirect, consequential, special, or punitive damages of any kind. Nothing in these Terms excludes or limits any liability that cannot be excluded or limited by law, and nothing in these Terms affects your statutory rights."
     },
     {
       "id": "s11",

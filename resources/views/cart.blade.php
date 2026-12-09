@@ -8,6 +8,7 @@
      x-data="{
         submitting: false,
         orderRef: null,
+        orderTotal: null,
         bankDetails: null,
         checkoutError: null,
         copiedField: null,
@@ -40,7 +41,11 @@
             this.submitting = true;
             this.checkoutError = null;
 
+            // Informational only: the server reprices the order from the catalogue (OrderPricing).
             const discounts = [];
+            if ($store.cart.saleDiscount() > 0) {
+                discounts.push({ name: `${$store.cart.saleName()} (${$store.cart.salePct()}% off)`, amount: $store.cart.saleDiscount() });
+            }
             if ($store.cart.sarmsDiscount() > 0) {
                 discounts.push({ name: `SARMs Multi-buy (${$store.cart.sarmsPct()}% discount)`, amount: $store.cart.sarmsDiscount() });
             }
@@ -80,6 +85,7 @@
                 const data = await res.json();
                 if (data.success) {
                     this.orderRef = data.ref;
+                    this.orderTotal = typeof data.total === 'number' ? data.total : null;
                     this.bankDetails = data.bank;
                     $store.cart.clearCart();
                     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -166,6 +172,10 @@
                                             <span x-text="copiedField === 'account' ? '✓' : 'Copy'"></span>
                                         </button>
                                     </dd>
+                                </div>
+                                <div class="flex items-center justify-between gap-3 px-4 py-3" x-show="orderTotal !== null">
+                                    <dt class="text-slate-500">Amount to send</dt>
+                                    <dd class="font-mono font-bold text-slate-900" x-text="$store.cart.formatMoney(orderTotal)"></dd>
                                 </div>
                                 <div class="flex items-center justify-between gap-3 px-4 py-3 bg-slate-50/70 rounded-b-xl">
                                     <dt class="text-slate-500">Reference</dt>
@@ -292,15 +302,26 @@
                                                         <h3 class="text-sm sm:text-base font-semibold text-slate-900 leading-snug line-clamp-2 break-words"
                                                             x-text="item.name"></h3>
                                                         <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-                                                            <span class="text-xs sm:text-sm text-slate-500" x-text="$store.cart.formatMoney(item.price) + ' each'"></span>
+                                                            <span class="text-xs sm:text-sm text-slate-500">
+                                                                <template x-if="$store.cart.salePct() > 0">
+                                                                    <span><s class="text-slate-400" x-text="$store.cart.formatMoney(item.price)"></s>
+                                                                    <span class="font-semibold text-red-700" x-text="$store.cart.formatMoney($store.cart.salePrice(item.price))"></span></span>
+                                                                </template>
+                                                                <span x-show="$store.cart.salePct() === 0" x-text="$store.cart.formatMoney(item.price)"></span>
+                                                                each
+                                                            </span>
                                                             <span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700">
                                                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                                                 In stock
                                                             </span>
                                                         </div>
                                                     </div>
-                                                    <p class="shrink-0 text-sm sm:text-base font-semibold text-slate-900 tabular-nums"
-                                                       x-text="$store.cart.formatMoney(item.price * (item.quantity || 1))"></p>
+                                                    <p class="shrink-0 text-sm sm:text-base font-semibold text-slate-900 tabular-nums text-right">
+                                                        <s class="block text-xs font-medium text-slate-400" x-show="$store.cart.salePct() > 0"
+                                                           x-text="$store.cart.formatMoney(item.price * (item.quantity || 1))"></s>
+                                                        <span :class="$store.cart.salePct() > 0 ? 'text-red-700' : ''"
+                                                              x-text="$store.cart.formatMoney($store.cart.salePrice(item.price) * (item.quantity || 1))"></span>
+                                                    </p>
                                                 </div>
 
                                                 <div class="mt-3 sm:mt-auto sm:pt-4 flex items-center justify-between gap-3">
@@ -463,6 +484,13 @@
                                             <dt class="text-slate-600">Subtotal</dt>
                                             <dd class="font-medium text-slate-900 tabular-nums" x-text="$store.cart.formatMoney($store.cart.subtotal())"></dd>
                                         </div>
+
+                                        <template x-if="$store.cart.saleDiscount() > 0">
+                                            <div class="flex justify-between gap-3 text-red-700 font-semibold">
+                                                <dt x-text="$store.cart.saleName() + ' (' + $store.cart.salePct() + '% off)'"></dt>
+                                                <dd class="tabular-nums" x-text="'-' + $store.cart.formatMoney($store.cart.saleDiscount())"></dd>
+                                            </div>
+                                        </template>
 
                                         <template x-if="$store.cart.vialDiscount() > 0">
                                             <div class="flex justify-between gap-3 text-emerald-700">

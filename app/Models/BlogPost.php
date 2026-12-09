@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use League\CommonMark\CommonMarkConverter;
 
 class BlogPost extends Model
 {
@@ -43,6 +44,36 @@ class BlogPost extends Model
     public function approvedComments()
     {
         return $this->hasMany(BlogComment::class)->where('is_approved', true)->orderBy('created_at', 'asc');
+    }
+
+    /**
+     * Body as clean HTML. Legacy Quill posts stored typed markdown (## / - ) as plain
+     * paragraphs and joined words with &nbsp;; posts with structural HTML are kept as-is.
+     */
+    public function getNormalizedBodyAttribute(): string
+    {
+        $body = (string) $this->body;
+        if ($body === '') {
+            return '';
+        }
+
+        if (!preg_match('/<(h[1-6]|table|img|figure|pre|iframe)\b/i', $body)) {
+            $text = preg_replace('/<\/p>\s*<p[^>]*>/i', "\n\n", $body);
+            $text = preg_replace('/<br\s*\/?>/i', "\n", $text);
+            $text = preg_replace('/<\/p>/i', "\n\n", $text);
+            $text = html_entity_decode(trim(strip_tags($text)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $text = str_replace("\u{00A0}", ' ', $text);
+
+            if (preg_match('/^#{1,6} |^[-*] |\*\*/m', $text)) {
+                $converter = new CommonMarkConverter([
+                    'html_input'         => 'strip',
+                    'allow_unsafe_links' => false,
+                ]);
+                $body = $converter->convert($text)->getContent();
+            }
+        }
+
+        return str_replace(['&nbsp;', "\u{00A0}"], ' ', $body);
     }
 
     public function getReadingTimeAttribute(): int

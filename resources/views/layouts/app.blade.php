@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" style="overflow-x:hidden;">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NWCNX2VG"></script>
+{{-- GTM-NWCNX2VG is loaded once, through the first-party proxy (/f4lh) below.
+     A second direct gtm.js?id=GTM-NWCNX2VG tag was removed: it fetched the same container twice. --}}
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -14,6 +15,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'?l='+l:'';j.async=true;j.src=
 '/f4lh'+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer');</script>
 <!-- End Google Tag Manager -->
+<!-- Google Tag Manager (GTM-PXMW4NCB) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PXMW4NCB');</script>
+<!-- End Google Tag Manager (GTM-PXMW4NCB) -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Buy Research Peptides & SARMs UK | Research-Chem.uk')</title>
@@ -25,8 +33,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'?l='+l:'';j.async=true;j.src=
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="Research-Chem.uk">
-    <meta property="og:title" content="@yield('og_title', 'Retatrutide Pen Kit & Research Peptides UK | Research-Chem.uk')">
-    <meta property="og:description" content="@yield('og_description', 'UK supplier of laboratory research compounds. Lyophilised vials, SARMs and pen kits. Orders shipped next working day.')">
+    {{-- Social title/description: a page's own og_title/og_description if set, otherwise its <title> and meta description
+         (previously every other page fell back to the homepage's Retatrutide headline). --}}
+    @php
+        $ogTitle = View::hasSection('og_title') ? View::yieldContent('og_title') : View::yieldContent('title', 'Buy Research Peptides & SARMs UK | Research-Chem.uk');
+        $ogDescription = View::hasSection('og_description') ? View::yieldContent('og_description') : View::yieldContent('meta_description', 'UK supplier of laboratory research compounds. Peptide vials, SARMs and pen kits with batch documentation available. Orders shipped next working day.');
+    @endphp
+    <meta property="og:title" content="{!! $ogTitle !!}">
+    <meta property="og:description" content="{!! $ogDescription !!}">
     <meta property="og:url" content="@yield('canonical', url()->current())">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:image" content="@yield('og_image', asset('og-image.jpg'))">
@@ -41,8 +55,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'?l='+l:'';j.async=true;j.src=
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('og_title', 'Retatrutide Pen Kit & Research Peptides UK | Research-Chem.uk')">
-    <meta name="twitter:description" content="@yield('og_description', 'UK supplier of laboratory research compounds. Orders shipped next working day.')">
+    <meta name="twitter:title" content="{!! $ogTitle !!}">
+    <meta name="twitter:description" content="{!! $ogDescription !!}">
     <meta name="twitter:image" content="@yield('og_image', asset('og-image.jpg'))">
 
     @include('partials.pwa-head')
@@ -52,6 +66,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'?l='+l:'';j.async=true;j.src=
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    {{-- Active or upcoming site-wide sale for the cart, countdown and snow (null when off). --}}
+    <script>window.__RC_SALE = @json($saleFrontend ?? null);</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <!-- Schema.org JSON-LD -->
@@ -106,6 +122,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'?l='+l:'';j.async=true;j.src=
               setTimeout(() => showCookieBanner = true, 600);
           }
       ">
+    <!-- Google Tag Manager (noscript) (GTM-PXMW4NCB) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PXMW4NCB"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
     <!-- ── Sitewide Top Alert Banner ── -->
     <div role="alert" aria-label="Research use only disclaimer"
@@ -114,6 +134,49 @@ j=d.createElement(s),dl=l!='dataLayer'?'?l='+l:'';j.async=true;j.src=
         intended for in-vitro laboratory research. By accessing this site you confirm you are aged
         18+ and intend to use all products for legitimate laboratory research purposes only.
     </div>
+
+    {{-- ── Sale countdown banner (Admin → Settings → Sale & Discount) ── --}}
+    @if(!empty($saleFrontend))
+        @php
+            $saleClockUnits = ['d' => 'Days', 'h' => 'Hrs', 'm' => 'Min', 's' => 'Sec'];
+            $saleTarget = $saleFrontend['state'] === 'upcoming' ? $saleFrontend['startsAt'] : $saleFrontend['endsAt'];
+            $saleLeft = $saleTarget ? max(0, intdiv($saleTarget - $saleFrontend['serverNow'], 1000)) : 0;
+            $saleInitial = [
+                'd' => sprintf('%02d', intdiv($saleLeft, 86400)),
+                'h' => sprintf('%02d', intdiv($saleLeft, 3600) % 24),
+                'm' => sprintf('%02d', intdiv($saleLeft, 60) % 60),
+                's' => sprintf('%02d', $saleLeft % 60),
+            ];
+        @endphp
+        <div class="rc-sale-banner {{ $saleFrontend['theme'] ? 'is-festive' : 'is-plain' }}"
+             role="region" aria-label="{{ $saleFrontend['name'] }}"
+             x-data="saleCountdown" x-show="phase !== 'hidden'">
+            <div class="rc-sale-inner">
+                <span class="rc-sale-title">
+                    {{ $saleFrontend['name'] }}
+                    <span x-show="phase === 'active'" @if($saleFrontend['state'] !== 'active') style="display:none" @endif>
+                        &middot; <span class="rc-sale-pct">{{ $saleFrontend['percent'] }}% off everything</span>
+                    </span>
+                </span>
+                <span class="rc-sale-label" x-show="hasTarget" @if(!$saleTarget) style="display:none" @endif
+                      x-text="phase === 'upcoming' ? 'Starts in' : 'Ends in'">{{ $saleFrontend['state'] === 'upcoming' ? 'Starts in' : 'Ends in' }}</span>
+                <span class="rc-sale-clock" x-show="hasTarget" @if(!$saleTarget) style="display:none" @endif
+                      role="timer" aria-live="off">
+                    @foreach($saleClockUnits as $k => $label)
+                        <span class="rc-sale-unit">
+                            <span class="rc-sale-digits" x-text="parts.{{ $k }}">{{ $saleInitial[$k] }}</span>
+                            <small>{{ $label }}</small>
+                        </span>
+                        @if(!$loop->last)<span class="rc-sale-sep" aria-hidden="true">:</span>@endif
+                    @endforeach
+                </span>
+                <a href="{{ route('peptides') }}" class="rc-sale-cta" x-show="phase === 'active'"
+                   @if($saleFrontend['state'] !== 'active') style="display:none" @endif>Shop the sale</a>
+                <span class="rc-sale-label" x-show="phase === 'upcoming'"
+                      @if($saleFrontend['state'] !== 'upcoming') style="display:none" @endif>{{ $saleFrontend['percent'] }}% off everything</span>
+            </div>
+        </div>
+    @endif
 
     <!-- ── Sticky Header ── -->
     <header class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md shadow-xs"
@@ -264,7 +327,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'?l='+l:'';j.async=true;j.src=
                                     <!-- Price -->
                                     <div class="mt-auto pt-1.5 border-t border-slate-100 flex items-center justify-between">
                                         <span class="text-xs font-bold font-mono text-blue-800">
-                                            {{ $prod['price'] }}
+                                            @if($salePercent)
+                                                <s class="text-slate-400 font-medium">{{ $prod['price'] }}</s>
+                                                <span class="text-red-700">{{ \App\Services\SaleService::priceLabel($prod['price']) }}</span>
+                                            @else
+                                                {{ $prod['price'] }}
+                                            @endif
                                         </span>
                                         <span class="text-[9px] font-mono font-bold text-emerald-600 bg-emerald-50 px-1 py-0.5 rounded-xs">
                                             In Stock
@@ -319,7 +387,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'?l='+l:'';j.async=true;j.src=
                                                 {{ $prod['name'] }}
                                             </div>
                                             <div class="text-[10px] font-mono text-blue-700 font-bold">
-                                                {{ $prod['price'] }}
+                                                @if($salePercent)
+                                                    <s class="text-slate-400 font-medium">{{ $prod['price'] }}</s>
+                                                    <span class="text-red-700">{{ \App\Services\SaleService::priceLabel($prod['price']) }}</span>
+                                                @else
+                                                    {{ $prod['price'] }}
+                                                @endif
                                             </div>
                                         </div>
                                     </a>

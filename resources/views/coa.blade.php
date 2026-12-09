@@ -1,7 +1,53 @@
 @extends('layouts.app')
 
-@section('title', 'Peptide & SARM Certificates of Analysis UK | Research-Chem.uk')
-@section('meta_description', 'Third-party HPLC-verified certificates of analysis for BPC-157, TB-500, Retatrutide, MK-677, RAD-140, LGD-4033 and all research compounds. Purity, batch number and test date for full traceability.')
+@section('title', 'Peptide & SARM Certificates of Analysis (COA) UK')
+@section('meta_description', 'HPLC Certificates of Analysis for BPC-157, TB-500, Retatrutide, MK-677 and more: issuer, report date, purity result and batch number where stated.')
+
+@section('json_ld')
+@php
+    // CollectionPage + ItemList of the products that have a row on this page, + BreadcrumbList.
+    $coaListed = [];
+    foreach ($categories as $cat) {
+        foreach ($cat['items'] as $item) {
+            if (!empty($item['slug']) && !isset($coaListed[$item['slug']])) {
+                // Row names can carry a "(… component)" suffix; list the product once under its base name.
+                $coaListed[$item['slug']] = trim(preg_replace('/\s*\([^)]*component\)\s*$/i', '', $item['name']));
+            }
+        }
+    }
+    $coaItems = [];
+    foreach ($coaListed as $slug => $name) {
+        $coaItems[] = ['@type' => 'ListItem', 'position' => count($coaItems) + 1, 'url' => route('products.show', $slug), 'name' => $name];
+    }
+    $coaSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'CollectionPage',
+                '@id' => route('coa') . '#webpage',
+                'url' => route('coa'),
+                'name' => 'Peptide & SARM Certificates of Analysis (COA) UK',
+                'description' => 'HPLC Certificates of Analysis for BPC-157, TB-500, Retatrutide, MK-677 and more: issuer, report date, purity result and batch number where stated.',
+                'isPartOf' => ['@id' => url('/') . '/#website'],
+                'publisher' => ['@id' => url('/') . '/#organization'],
+                'breadcrumb' => ['@id' => route('coa') . '#breadcrumb'],
+                'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => count($coaItems), 'itemListElement' => $coaItems],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                '@id' => route('coa') . '#breadcrumb',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => url('/')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Certificates of Analysis', 'item' => route('coa')],
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">
+@json($coaSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT)
+</script>
+@endsection
 
 @section('content')
 <div x-data="{ lightbox: null, lightboxW: null, lightboxH: null }" @keydown.escape.window="lightbox = null">
@@ -20,8 +66,8 @@
             Certificates of Analysis (COA)
         </h1>
         <p style="color: rgba(255,255,255,0.85); font-size: 0.9rem; margin: 0 auto; max-width: 600px; line-height: 1.65;" class="font-sans">
-            Every compound we supply is independently tested by a third-party UKAS-accredited laboratory.
-            Purity, batch traceability, and full documentation &mdash; because research integrity starts with the source.
+            HPLC Certificates of Analysis for our research compounds, as issued by the manufacturer.
+            Each row shows the issuer, report date and purity result exactly as stated on the certificate.
         </p>
     </div>
 
@@ -34,10 +80,10 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
                 @php
                     $steps = [
-                        ['title' => 'Synthesised', 'desc' => 'Compounds produced under controlled laboratory conditions to strict specification.'],
-                        ['title' => 'Third-Party Tested', 'desc' => 'Every batch sent to an independent UKAS-accredited laboratory for HPLC analysis.'],
-                        ['title' => 'Verified & Released', 'desc' => 'Only batches meeting our ≥98% purity threshold are approved for dispatch.'],
-                        ['title' => 'COA Available', 'desc' => 'Full certificate of analysis available on request for every product we supply.']
+                        ['title' => 'Manufactured', 'desc' => 'Compounds are produced by the manufacturer named on each certificate.'],
+                        ['title' => 'HPLC Tested', 'desc' => 'The manufacturer tests purity by HPLC and issues a Certificate of Analysis.'],
+                        ['title' => 'Checked', 'desc' => 'We check each certificate against the ≥98% purity specification before listing it.'],
+                        ['title' => 'Published', 'desc' => 'Certificates are shown below; a COA for your order can be requested with your order reference.']
                     ];
                 @endphp
                 @foreach($steps as $i => $s)
@@ -66,7 +112,7 @@
                 Batch Records &amp; Purity Data
             </h2>
             <p style="color: #5a6a7a; font-size: 0.82rem; margin: 0 0 36px; border-bottom: 2px solid #d0dff0; padding-bottom: 16px;" class="font-sans">
-                Current batch data shown below. Full PDF certificates available on request &mdash; contact us with your order number.
+                The details below are transcribed from each certificate. Where a certificate does not state a batch number, the table says so. A COA for your order can be requested &mdash; contact us with your order number.
             </p>
 
             @foreach($categories as $cat)
@@ -93,7 +139,7 @@
                                         Batch
                                     </th>
                                     <th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 700; font-family: var(--font-heading); background-color: #0052a3;" class="hidden sm:table-cell">
-                                        Tested
+                                        Report date
                                     </th>
                                     <th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 700; font-family: var(--font-heading); background-color: #0052a3;">
                                         Purity
@@ -119,7 +165,17 @@
                                     @endphp
                                     <tr style="background-color: {{ $rowBg }};">
                                         <td style="padding: 10px 14px; font-weight: 600; color: #0a1a2e; background-color: {{ $rowBg }}; border-bottom: 1px solid #dde8f5;">
-                                            {{ $item['name'] }}
+                                            @if(!empty($item['slug']))
+                                                <a href="{{ route('products.show', $item['slug']) }}" style="color: #0a1a2e; text-decoration: underline; text-decoration-color: #9fb8d8; text-underline-offset: 2px;">{{ $item['name'] }}</a>
+                                            @else
+                                                {{ $item['name'] }}
+                                            @endif
+                                            @if(!empty($item['issuer']))
+                                                <span style="display: block; font-weight: 400; font-size: 0.7rem; color: #5a6a7a; margin-top: 2px;">Issued by: {{ $item['issuer'] }}</span>
+                                            @endif
+                                            @if(!empty($item['note']))
+                                                <span style="display: block; font-weight: 400; font-size: 0.7rem; color: #8a5a00; margin-top: 2px;">{{ $item['note'] }}</span>
+                                            @endif
                                         </td>
                                         <td style="padding: 10px 14px; color: #5a6a7a; font-family: monospace; font-size: 0.75rem; background-color: {{ $rowBg }}; border-bottom: 1px solid #dde8f5;" class="hidden sm:table-cell">
                                             {{ $item['sku'] }}
@@ -131,19 +187,26 @@
                                             {{ $item['tested'] }}
                                         </td>
                                         <td style="padding: 10px 14px; background-color: {{ $rowBg }}; border-bottom: 1px solid #dde8f5;">
-                                            <span style="display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: #16a34a;">
-                                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
-                                                {{ $item['purity'] }}
-                                            </span>
+                                            @if(!empty($item['coaImg']))
+                                                <span style="display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: #16a34a;">
+                                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                                    {{ $item['purity'] }}
+                                                </span>
+                                            @else
+                                                <span style="font-weight: 600; color: #5a6a7a;">{{ $item['purity'] }}</span>
+                                            @endif
                                         </td>
                                         <td style="padding: 10px 14px; background-color: {{ $rowBg }}; border-bottom: 1px solid #dde8f5;">
                                             @if(!empty($item['coaImg']))
-                                                <button type="button"
-                                                        @click="lightbox = '{{ $item['coaImg'] }}'; lightboxW = {{ $coaW }}; lightboxH = {{ $coaH }}"
-                                                        style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; padding: 5px 10px; background-color: #e8f0fb; color: #0052a3; border: 1px solid #0052a3; cursor: pointer; font-family: var(--font-heading); border-radius: 2px;">
+                                                {{-- Real link (crawlable, works without JS); the lightbox opens on click as before. --}}
+                                                <a href="{{ $item['coaImg'] }}"
+                                                   target="_blank" rel="noopener"
+                                                   aria-label="View the {{ $item['name'] }} Certificate of Analysis"
+                                                   @click.prevent="lightbox = '{{ $item['coaImg'] }}'; lightboxW = {{ $coaW }}; lightboxH = {{ $coaH }}"
+                                                   style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; padding: 5px 10px; background-color: #e8f0fb; color: #0052a3; border: 1px solid #0052a3; cursor: pointer; font-family: var(--font-heading); border-radius: 2px; text-decoration: none; white-space: nowrap;">
                                                     <i data-lucide="download" class="w-3 h-3"></i>
                                                     View COA
-                                                </button>
+                                                </a>
                                             @else
                                                 <a href="{{ route('contact') }}"
                                                    style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; padding: 5px 10px; background-color: #e8f0fb; color: #0052a3; text-decoration: none; font-family: var(--font-heading); border-radius: 2px; border: 1px solid #0052a3;">
@@ -186,7 +249,7 @@
             <p style="font-size: 0.72rem; color: #7a8a9a; line-height: 1.7; text-align: center; max-width: 700px; margin: 0 auto;" class="font-sans">
                 All compounds supplied by Research-Chem.uk are intended strictly for laboratory research purposes only.
                 Not for human consumption. For use by qualified researchers in controlled laboratory environments.
-                Purity figures are derived from third-party HPLC analysis of the stated batch number.
+                Purity figures are the HPLC results stated on each manufacturer's Certificate of Analysis.
             </p>
         </div>
     </section>
@@ -203,7 +266,7 @@
                 <div style="display: flex; align-items: center; gap: 8px;">
                     <i data-lucide="file-check-2" class="w-4 h-4 text-emerald-400"></i>
                     <span style="color: #fff; font-size: 0.82rem; font-weight: 700; font-family: var(--font-heading); letter-spacing: 0.02em;">
-                        Official Certificate of Analysis (HPLC Analytical Report)
+                        Certificate of Analysis
                     </span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
@@ -224,10 +287,11 @@
 
             <!-- COA Document Image -->
             <div style="background-color: #ffffff; padding: 12px; display: flex; justify-content: center;">
-                <img :src="lightbox"
+                {{-- Shows the lighter WebP copy (~90 KB); "Save COA" and the page links keep the original PNG. --}}
+                <img :src="lightbox ? lightbox.replace('.png', '.webp') : ''"
                      :width="lightboxW"
                      :height="lightboxH"
-                     alt="Official Certificate of Analysis"
+                     alt="Certificate of Analysis"
                      @click.stop
                      style="display: block; width: 100%; height: auto; box-shadow: 0 4px 14px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; border-radius: 2px;">
             </div>
@@ -235,7 +299,7 @@
             <!-- Dismiss hint -->
             <div style="background-color: #0f243d; padding: 8px 16px; text-align: center;">
                 <p style="margin: 0; color: rgba(255,255,255,0.65); font-size: 0.72rem;" class="font-sans">
-                    Third-party HPLC tested • UKAS ISO/IEC 17025:2017 compliant • Tap outside or press ESC to close
+                    HPLC Certificate of Analysis as issued by the manufacturer • Tap outside or press ESC to close
                 </p>
             </div>
         </div>

@@ -7,20 +7,88 @@
     // the published purity specification, and a COA only where /coa lists one.
     $productSeo = [
         'retatrutide-pen-kit' => [
-            'title' => 'Retatrutide Pen Kit UK — Buy Reta Pen 40mg | Research-Chem.uk',
-            'desc' => "Buy the Retatrutide pen kit (Reta pen) — 40mg vial, micro pin injector pen & 32G needles. UK's bestselling peptide pen kit. Shipped next working day.",
+            'title' => 'Retatrutide 40mg Research Pen Kit UK | Research-Chem.uk',
+            'desc' => 'Retatrutide (LY3437943) 40mg research kit with a published HPLC Certificate of Analysis. Filled vial plus listed accessories. Laboratory research use only.',
+            'alt_names' => ['LY3437943'],
+            'img_alt' => 'Retatrutide 40mg research pen kit, open box showing the vial, injector pen, needles and alcohol wipes',
         ],
         'wolverine-pen-kit' => [
-            'title' => 'Wolverine Peptide Pen Kit UK — BPC-157 & TB-500 20mg | Research-Chem.uk',
-            'desc' => "Buy the Wolverine peptide pen kit — BPC-157 & TB-500 20mg blend, micro pin injector pen & 32G needles. Complete research kit shipped next working day.",
+            'title' => 'Wolverine 20mg Research Pen Kit UK – BPC-157 + TB-500',
+            'desc' => 'Wolverine 20mg research kit: BPC-157 10mg + TB-500 10mg blend with component COAs. Filled vial plus listed accessories. Laboratory research use only.',
+            'alt_names' => ['Wolverine blend pen kit', 'BPC-157 + TB-500 pen kit'],
+            // Blend components for schema. TB-500 has no CAS listed: 77591-33-4 is registered to
+            // full-length thymosin β4, not the TB-500 fragment.
+            'components' => ['BPC-157 10mg (CAS 137525-51-0)', 'TB-500 10mg'],
         ],
         'glow-ghk-cu-pen-kit' => [
-            'title' => 'GLOW GHK-CU Peptide Pen Kit UK — 70mg Research Kit | Research-Chem.uk',
-            'desc' => "Buy the GLOW GHK-CU peptide pen kit — 70mg GHK-CU blend, micro pin injector pen & 32G needles. Complete copper peptide research kit. UK shipped next working day.",
+            'title' => 'GLOW 70mg Research Pen Kit UK – GHK-Cu + BPC-157 + TB-500',
+            'desc' => 'GLOW 70mg research kit: GHK-Cu 50mg + BPC-157 10mg + TB-500 10mg in two filled vials, with component COAs. Laboratory research use only.',
+            'alt_names' => ['GLOW blend pen kit', 'GHK-Cu + BPC-157 + TB-500 pen kit'],
+            'img_alt' => 'GLOW GHK-CU 70mg research pen kit, open box showing two filled vials, two injector pens, needles and alcohol wipes',
+            // Blend components for schema. GHK-Cu CAS from PubChem (the supplier COA prints a wrong CAS).
+            // TB-500 has no CAS listed: 77591-33-4 is registered to full-length thymosin β4.
+            'components' => ['GHK-Cu 50mg (CAS 89030-95-5)', 'BPC-157 10mg (CAS 137525-51-0)', 'TB-500 10mg'],
+        ],
+        'ipamorelin-pen-kit' => [
+            'title' => 'Ipamorelin 10mg Research Pen Kit UK | Research-Chem.uk',
+            'desc' => 'Ipamorelin 10mg research pen kit: 3ml peptide pen with 5 × 32G 4mm micro needles. Supplied COA reports 98.6% HPLC purity. Laboratory research use only.',
+            'alt_names' => ['Ipamorelin pen kit', 'Ipamorelin peptide pen'],
+            'img_alt' => 'Ipamorelin 10mg research pen kit, open box showing the 3ml peptide pen and five 32G micro needles',
+        ],
+        'tesamorelin-pen-kit' => [
+            'title' => 'Tesamorelin 10mg Research Pen Kit UK | Research-Chem.uk',
+            'desc' => 'Tesamorelin 10mg research pen kit: a 3ml peptide pen with 5 × 32G 4mm micro needles, from Research Chem UK. UK dispatch. Laboratory research use only.',
+            'alt_names' => ['Tesamorelin pen kit', 'Tesamorelin peptide pen'],
+            'img_alt' => 'Tesamorelin 10mg research pen kit, open box showing the 3ml peptide pen and five 32G micro needles',
+        ],
+        'pt-141-pen-kit' => [
+            'title' => 'PT-141 10mg Research Pen Kit UK | Research-Chem.uk',
+            'desc' => 'PT-141 (bremelanotide) 10mg research pen kit: a 3ml peptide pen with 5 × 32G 4mm micro needles, from Research Chem UK. Laboratory research use only.',
+            'alt_names' => ['Bremelanotide pen kit', 'PT-141 peptide pen'],
+            'img_alt' => 'PT-141 10mg research pen kit, open box showing the 3ml peptide pen and five 32G micro needles',
+        ],
+        'ghk-cu-pen-kit' => [
+            'title' => 'GHK-CU 50mg Research Pen Kit UK | Research-Chem.uk',
+            'desc' => 'GHK-CU research pen kit: one 3ml pen listed as GHK-CU 50mg + BPC-157 10mg + TB-500 10mg, with 5 × 32G 4mm micro needles. Laboratory research use only.',
+            'alt_names' => ['GHK-Cu pen kit', 'GHK-Cu peptide pen'],
+            'img_alt' => 'GHK-CU 50mg research pen kit, open box showing the 3ml peptide pen and five 32G micro needles',
+            // Ingredients as printed on the packaging; no CAS numbers, as no product documentation supplies them.
+            'components' => ['GHK-CU 50mg (listed on packaging)', 'BPC-157 10mg (listed on packaging)', 'TB-500 10mg (listed on packaging)'],
+        ],
+        'cjc-1295-dac-pen-kit' => [
+            'title' => 'CJC-1295 DAC 5mg Research Pen Kit UK | Research-Chem.uk',
+            'desc' => 'CJC-1295 + DAC 5mg research pen kit: a 3ml peptide pen with 5 × 32G 4mm micro needles, from Research Chem UK. UK dispatch. Laboratory research use only.',
+            'alt_names' => ['CJC-1295 DAC pen kit', 'CJC-1295 with DAC peptide pen'],
+            'img_alt' => 'CJC-1295 + DAC 5mg research pen kit, open box showing the 3ml peptide pen and five 32G micro needles',
+        ],
+        'nad-pen-kit' => [
+            'title' => 'NAD+ 500mg Research Pen Kit UK | Research-Chem.uk',
+            'desc' => 'NAD+ 500mg research pen kit: a 3ml pen with 5 × 32G 4mm micro needles. Supplied COA reports 99.6% HPLC purity. Laboratory research use only.',
+            'alt_names' => ['NAD pen kit', 'NAD+ coenzyme pen'],
+            'img_alt' => 'NAD+ 500mg research pen kit, open box showing the 3ml pen and five 32G micro needles',
+        ],
+        'tirzepatide-pen-kit' => [
+            'title' => 'Tirzepatide 40mg Research Pen Kit UK | Research-Chem.uk',
+            'desc' => 'Tirzepatide 40mg research pen kit: a 3ml peptide pen with 5 × 32G 4mm micro needles. Supplied COA reports 98.6% HPLC purity. Laboratory research use only.',
+            'alt_names' => ['Tirzepatide pen kit', 'Tirzepatide peptide pen'],
+            'img_alt' => 'Tirzepatide 40mg research pen kit, open box showing the 3ml peptide pen and five 32G micro needles',
+        ],
+        'mot-c-pen-kit' => [
+            'title' => 'MOT-C (MOTS-c) 40mg Research Pen Kit UK | Research-Chem.uk',
+            'desc' => 'MOT-C 40mg research pen kit: a 3ml peptide pen with 5 × 32G 4mm micro needles, from Research Chem UK. UK dispatch. Laboratory research use only.',
+            'alt_names' => ['MOTS-c pen kit', 'MOT-C peptide pen'],
+            'img_alt' => 'MOT-C 40mg research pen kit, open box showing the 3ml peptide pen and five 32G micro needles',
         ],
         'bpc-157' => [
-            'title' => 'Buy BPC-157 10mg Research Peptide Vial UK | Research-Chem.uk',
-            'desc' => 'BPC-157 10mg synthetic pentadecapeptide in a lyophilised vial at ≥98% HPLC purity, with batch COA. In-vitro research only. Ships next working day from the UK.',
+
+            // Price is read from the product record so the title cannot drift from the live price.
+            'title' => 'Buy BPC-157 UK – 10mg Lyophilised Vial, Batch COA',
+            'desc' => 'BPC-157 10mg research peptide in the UK. Lyophilised vial with a batch-specific HPLC Certificate of Analysis. Laboratory research use only.',
+            'h1' => 'BPC-157 10mg',
+            'alt_names' => ['BPC 157', 'BPC157', 'Body Protection Compound 157'],
+            'img_alt' => 'BPC-157 10mg lyophilised research peptide vial – Research-Chem.uk',
+
+
         ],
         'mots-c-uk-mitochondrial-derived-research-peptide-hplc-verified-batch-coa' => [
             'title' => 'Buy MOTS-c 40mg Research Peptide Vial UK | Research-Chem.uk',
@@ -41,6 +109,10 @@
         'wolverine' => [
             'title' => 'Wolverine BPC-157 + TB-500 20mg Blend UK | Research-Chem.uk',
             'desc' => 'Wolverine 20mg lyophilised blend of BPC-157 and TB-500, each component ≥98% HPLC purity, with batch COAs. In-vitro research only. Ships next working day.',
+            'alt_names' => ['Wolverine blend', 'BPC-157 + TB-500 blend'],
+            // Blend components for schema. TB-500 has no CAS listed: 77591-33-4 is registered to
+            // full-length thymosin β4, not the TB-500 fragment.
+            'components' => ['BPC-157 10mg (CAS 137525-51-0)', 'TB-500 10mg'],
         ],
         'retatrutide' => [
             'title' => 'Buy Retatrutide 40mg Research Peptide UK | Research-Chem.uk',
@@ -113,6 +185,11 @@
     $metaKeywords = !empty($product['meta_keywords']) ? $product['meta_keywords'] : null;
     $productImage = $product['image'] ?? $product['img'] ?? ("/airo-assets/images/pages/" . ($product['category'] ?? 'peptides') . "/{$id}");
     $absoluteImage = str_starts_with($productImage, 'http') ? $productImage : asset($productImage);
+    // Visible heading / schema name. Falls back to the product name for every product without an override.
+    $displayName = $seo['h1'] ?? ($product['name'] ?? '');
+    // Stock flag set from the admin (products.in_stock). Absent in the JSON fallback, where the
+    // previous behaviour (in stock) is kept.
+    $isInStock = (bool) ($product['in_stock'] ?? true);
 @endphp
 
 @section('title', $pageTitle)
@@ -123,6 +200,7 @@
 @section('og_title', $pageTitle)
 @section('og_description', $metaDesc)
 @section('og_image', $absoluteImage)
+@section('og_type', 'product')
 
 @section('json_ld')
 @if(!empty($product['schema_markup']))
@@ -147,7 +225,11 @@
         '@graph' => [
             [
                 '@type' => 'Product',
-                'name' => $product['name'] ?? '',
+
+
+                'name' => $displayName,
+
+
                 'description' => $metaDesc,
                 'url' => url()->current(),
                 'image' => $absoluteImage,
@@ -159,12 +241,41 @@
                 'offers' => [
                     '@type' => 'Offer',
                     'priceCurrency' => 'GBP',
-                    'price' => number_format(($product['price_pence'] ?? 0) / 100, 2, '.', ''),
-                    'availability' => 'https://schema.org/InStock',
+                    'price' => number_format(\App\Services\SaleService::price((int) ($product['price_pence'] ?? 0)) / 100, 2, '.', ''),
+
+                    'availability' => $isInStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+
+
                     'itemCondition' => 'https://schema.org/NewCondition',
                     'url' => url()->current(),
                     'seller' => [
                         '@id' => url('/') . '/#organization',
+                    ],
+                    // From shipping_policy.json and the cart's rule (resources/js/app.js): UK only,
+                    // £6.50, free when the order is £50 or more — applied here to a single unit.
+                    // Dispatch next working day; delivery typically 1–3 working days.
+                    'shippingDetails' => [
+                        '@type' => 'OfferShippingDetails',
+                        'shippingRate' => [
+                            '@type' => 'MonetaryAmount',
+                            'value' => ($product['price_pence'] ?? 0) >= 5000 ? '0.00' : '6.50',
+                            'currency' => 'GBP',
+                        ],
+                        'shippingDestination' => [
+                            '@type' => 'DefinedRegion',
+                            'addressCountry' => 'GB',
+                        ],
+                        'deliveryTime' => [
+                            '@type' => 'ShippingDeliveryTime',
+                            'handlingTime' => ['@type' => 'QuantitativeValue', 'minValue' => 1, 'maxValue' => 1, 'unitCode' => 'DAY'],
+                            'transitTime' => ['@type' => 'QuantitativeValue', 'minValue' => 1, 'maxValue' => 3, 'unitCode' => 'DAY'],
+                        ],
+                    ],
+                    // refund_policy.json: all sales final, no returns once dispatched.
+                    'hasMerchantReturnPolicy' => [
+                        '@type' => 'MerchantReturnPolicy',
+                        'applicableCountry' => 'GB',
+                        'returnPolicyCategory' => 'https://schema.org/MerchantReturnNotPermitted',
                     ],
                 ],
             ],
@@ -191,8 +302,51 @@
                     ],
                 ],
             ],
+
+            // Defines the node the Offer's seller references, so the reference resolves on this
+            // page. Same @id and facts as the homepage OnlineStore node.
+            [
+                '@type' => 'OnlineStore',
+                '@id' => url('/') . '/#organization',
+                'name' => 'Research-Chem.uk',
+                'url' => url('/'),
+                'logo' => asset('icons/icon-512.png'),
+                'email' => 'info@research-chem.uk',
+                'address' => [
+                    '@type' => 'PostalAddress',
+                    'streetAddress' => '4 Grove Avenue, Llanfoist',
+                    'addressLocality' => 'Abergavenny',
+                    'postalCode' => 'NP7 9NB',
+                    'addressCountry' => 'GB',
+                ],
+            ],
         ],
     ];
+    if (!empty($seo['alt_names'])) {
+        $productSchema['@graph'][0]['alternateName'] = $seo['alt_names'];
+    }
+    // Specification values already shown on the page, taken from the product record.
+    // CAS is only published when it is a real CAS registry number (e.g. 137525-51-0);
+    // blends store descriptive text such as "Blend — see CoA" in this field.
+    $casValue = trim((string) ($product['cas'] ?? ''));
+    $schemaProps = array_filter([
+        'CAS number' => preg_match('/^\d{2,7}-\d{2}-\d$/', $casValue) ? $casValue : null,
+        'Purity specification' => $product['purity'] ?? null,
+        'Quantity' => $product['dose'] ?? null,
+    ]);
+    $schemaPropList = array_map(
+        fn ($name, $value) => ['@type' => 'PropertyValue', 'name' => $name, 'value' => $value],
+        array_keys($schemaProps),
+        array_values($schemaProps)
+    );
+    foreach ($seo['components'] ?? [] as $component) {
+        $schemaPropList[] = ['@type' => 'PropertyValue', 'name' => 'Component', 'value' => $component];
+    }
+    if ($schemaPropList) {
+        $productSchema['@graph'][0]['additionalProperty'] = $schemaPropList;
+    }
+
+
 @endphp
 <script type="application/ld+json">
 @json($productSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT)
@@ -271,7 +425,11 @@
         <!-- ── LEFT: Product Image Gallery ── -->
         <div class="flex flex-col gap-4">
             <div class="relative w-full aspect-square overflow-hidden border border-slate-200 rounded-2xl bg-[#f0f7ff] p-8 flex items-center justify-center shadow-xs">
-                <img src="{{ $productImage }}" alt="{{ $product['name'] }}"
+
+
+                <img src="{{ $productImage }}" alt="{{ $seo['img_alt'] ?? $product['name'] }}"
+
+
                      width="600"
                      height="600"
                      class="w-full h-full object-contain"
@@ -300,8 +458,11 @@
                     {{ $product['category_label'] ?? 'Research Compound' }}
                 </span>
                 <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2" style="font-family: var(--font-heading);">
-                    {{ $product['name'] }}
+                    {{ $displayName }}
                 </h1>
+                @if(!empty($seo['alt_names']))
+                    <p class="text-sm text-slate-600 mb-1">{{ implode(' / ', $seo['alt_names']) }}</p>
+                @endif
                 <p class="text-sm text-slate-500 font-mono">
                     {{ $product['subtitle'] ?? ($product['dose'] ?? '') }}
                     @if(!empty($product['cas'])) &middot; CAS: {{ $product['cas'] }} @endif
@@ -310,14 +471,35 @@
 
             <!-- Price -->
             <div class="flex items-baseline gap-4 pb-4 border-b border-slate-200">
+                @if($salePercent)
+                <span class="flex flex-col">
+                    <span class="flex items-baseline gap-2.5">
+                        <span class="text-4xl font-black text-red-700" style="font-family: var(--font-heading);"
+                              x-text="selectedTierQty ? $store.cart.formatPrice($store.cart.salePrice(pricePence)) : '{{ \App\Services\SaleService::priceLabel($product['price']) }}'">
+                            {{ \App\Services\SaleService::priceLabel($product['price']) }}
+                        </span>
+                        <s class="text-lg font-semibold text-slate-400"
+                           x-text="selectedTierQty ? $store.cart.formatPrice(pricePence) : '{{ $product['price'] }}'">{{ $product['price'] }}</s>
+                    </span>
+                    <span class="sale-pill" style="align-self: flex-start; margin-top: 4px;">{{ $saleFrontend['name'] ?? 'Sale' }} &middot; {{ $salePercent }}% off</span>
+                </span>
+                @else
                 <span class="text-4xl font-black text-blue-900" style="font-family: var(--font-heading);"
-                      x-text="selectedTierQty ? '£' + (pricePence / 100).toFixed(0) : '{{ $product['price'] }}'">
+                      x-text="selectedTierQty ? '£' + (pricePence / 100).toFixed(pricePence % 100 ? 2 : 0) : '{{ $product['price'] }}'">
                     {{ $product['price'] }}
                 </span>
+                @endif
+                @if($isInStock)
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     In Stock &middot; Ready for UK Dispatch
                 </span>
+                @else
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    Currently Out of Stock
+                </span>
+                @endif
             </div>
 
             <!-- Kit Contents (for pen kits) -->
@@ -353,7 +535,14 @@
                                     @click="selectedTierQty = '{{ $tier['qty'] }}'; pricePence = {{ $tierPence }};"
                                     :class="selectedTierQty === '{{ $tier['qty'] }}' ? 'border-blue-700 bg-blue-50 text-blue-900 ring-2 ring-blue-700/20' : 'border-slate-200 bg-white hover:border-blue-300 text-slate-700'"
                                     class="p-2.5 rounded-lg border text-left transition-all">
-                                <div class="font-bold text-sm text-slate-900">{{ $tier['price'] }}</div>
+                                <div class="font-bold text-sm text-slate-900">
+                                    @if($salePercent)
+                                        <span class="text-red-700">{{ \App\Services\SaleService::priceLabel($tier['price']) }}</span>
+                                        <s class="text-xs font-medium text-slate-400">{{ $tier['price'] }}</s>
+                                    @else
+                                        {{ $tier['price'] }}
+                                    @endif
+                                </div>
                                 <div class="text-[11px] text-slate-500 font-medium">{{ $tier['qty'] }} @if(!empty($tier['each'])) &middot; {{ $tier['each'] }} @endif</div>
                             </button>
                         @endforeach
@@ -366,11 +555,16 @@
                 <div class="grid grid-cols-2 gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                     @if(!empty($product['purity']))
                         <div>
-                            <span class="text-slate-500 font-medium block">Purity:</span>
+                            {{-- Values written as "≥…" are minimum specifications, not test results. --}}
+                            <span class="text-slate-500 font-medium block">{{ str_starts_with(trim($product['purity']), '≥') ? 'Purity specification:' : 'Purity:' }}</span>
                             <span class="font-bold text-slate-900 font-mono">{{ $product['purity'] }}</span>
                         </div>
                     @endif
-                    @if(!empty($product['molecularFormula']))
+                    {{-- Only a real chemical formula is shown under "Formula": one with subscript digits
+                         (C₆₂H₉₈N₁₆O₂₂) or written purely as element symbols and digits (C17H14F3N3O2).
+                         Descriptors such as "GLP-1 · GIP · Glucagon" or "BPC-157 · TB-500" — which the
+                         data or an admin "formula" value can supply — are skipped. --}}
+                    @if(!empty($product['molecularFormula']) && preg_match('/[\x{2080}-\x{2089}]|^(?:[A-Z][a-z]?\d*)+$/u', trim($product['molecularFormula'])))
                         <div>
                             <span class="text-slate-500 font-medium block">Formula:</span>
                             <span class="font-bold text-slate-900 font-mono">{{ $product['molecularFormula'] }}</span>
@@ -456,7 +650,7 @@
                     <i data-lucide="shield-check" class="w-4 h-4 text-blue-700 shrink-0 mt-0.5"></i>
                     <div>
                         <p class="text-xs font-bold text-blue-900">Certificate of Analysis</p>
-                        <p class="text-[11px] text-slate-500">Batch HPLC &amp; MS included</p>
+                        <p class="text-[11px] text-slate-500">Batch HPLC documentation</p>
                     </div>
                 </div>
                 <div class="flex items-start gap-2.5 p-3 rounded-lg border border-slate-200 bg-[#f0f7ff]">
@@ -470,7 +664,7 @@
                     <i data-lucide="file-text" class="w-4 h-4 text-blue-700 shrink-0 mt-0.5"></i>
                     <div>
                         <p class="text-xs font-bold text-blue-900">Research Grade</p>
-                        <p class="text-[11px] text-slate-500">&ge;98% documented purity</p>
+                        <p class="text-[11px] text-slate-500">&ge;98% minimum purity specification</p>
                     </div>
                 </div>
                 <div class="flex items-start gap-2.5 p-3 rounded-lg border border-slate-200 bg-[#f0f7ff]">

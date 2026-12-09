@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use App\Services\CaptchaService;
+use App\Services\SaleService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
@@ -45,7 +47,9 @@ class SettingController extends Controller
             'recaptcha_secret_key' => CaptchaService::getRecaptchaSecretKey(),
         ];
 
-        return view('admin.settings.index', compact('user', 'mail', 'captcha'));
+        $sale = SaleService::config();
+
+        return view('admin.settings.index', compact('user', 'mail', 'captcha', 'sale'));
     }
 
     /**
@@ -217,5 +221,48 @@ class SettingController extends Controller
 
         return redirect()->route('admin.settings.index')
             ->with('success', 'Spam protection and CAPTCHA settings updated successfully.');
+    }
+
+    /**
+     * Save the site-wide sale (name, percent, date range, festive theme).
+     * Dates come from datetime-local inputs and are stored as 'Y-m-d H:i' in the app timezone.
+     */
+    public function updateSale(Request $request)
+    {
+        $validated = $request->validate([
+            'sale_enabled' => ['required', Rule::in(['0', '1'])],
+            'sale_name' => ['required', 'string', 'max:60'],
+            'sale_percent' => ['required', 'integer', 'between:1,90'],
+            'sale_starts_at' => ['nullable', 'date'],
+            'sale_ends_at' => ['nullable', 'date', 'after:sale_starts_at'],
+            'sale_theme' => ['required', Rule::in(['0', '1'])],
+        ], [
+            'sale_name.required' => 'Please give the sale a name, e.g. "Christmas Sale".',
+            'sale_percent.between' => 'The discount must be between 1% and 90%.',
+            'sale_ends_at.after' => 'The end must be after the start.',
+        ]);
+
+        $tz = config('app.timezone');
+        $fmt = fn ($v) => filled($v) ? Carbon::parse($v, $tz)->format('Y-m-d H:i') : '';
+
+        Setting::setMany([
+            'sale_enabled' => $validated['sale_enabled'],
+            'sale_name' => trim($validated['sale_name']),
+            'sale_percent' => (string) (int) $validated['sale_percent'],
+            'sale_starts_at' => $fmt($validated['sale_starts_at'] ?? null),
+            'sale_ends_at' => $fmt($validated['sale_ends_at'] ?? null),
+            'sale_theme' => $validated['sale_theme'],
+        ]);
+        SaleService::flush();
+
+        $state = SaleService::state();
+        $msg = match ($state) {
+            'active' => 'Sale saved and live now.',
+            'upcoming' => 'Sale saved. It is scheduled and the countdown is showing on the shop.',
+            'ended' => 'Sale saved, but its end time has passed, so it is not showing.',
+            default => 'Sale saved. It is switched off.',
+        };
+
+        return redirect()->to(route('admin.settings.index') . '#sale')->with('success', $msg);
     }
 }

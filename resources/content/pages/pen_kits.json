@@ -1,7 +1,249 @@
 {
     "pageTitle": "Peptide Pen Kits",
-    "pageSubtitle": "Complete, precision-dosed peptide pen systems. Pre-filled and ready for laboratory research.",
+    "pageSubtitle": "Peptide pen kits: filled vials with a pen device and the listed accessories, for in-vitro laboratory research only.",
     "PRODUCTS": [
+        {
+            "id": "92",
+            "slug": "ipamorelin-pen-kit",
+            "name": "Ipamorelin 10mg Pen Kit",
+            "dose": "10mg",
+            "price": "£59.50",
+            "subtitle": "Ipamorelin 10mg Pen Kit",
+            "formula": "C₃₈H₄₉N₉O₅ (PubChem)",
+            "contents": [
+                "3ml Ipamorelin 10mg peptide pen",
+                "5 × 32G Micro Needles (4mm)"
+            ],
+            "tiers": [
+                {
+                    "qty": "1 Kit",
+                    "price": "£59.50",
+                    "each": "",
+                    "highlight": false,
+                    "id": "ipa-pen-1kit"
+                }
+            ],
+            "img": "/assets/images/products/ipamorelin-pen-kit.webp",
+            "image": "/assets/images/products/ipamorelin-pen-kit.webp",
+            "purity": "≥98.0% (HPLC)",
+            "appearance": "White lyophilised powder",
+            "storage": "−20 °C long-term; 2–8 °C short-term",
+            "chemDesc": "What Is Ipamorelin?\r\nIpamorelin is a synthetic pentapeptide with the sequence Aib-His-D-2-Nal-D-Phe-Lys-NH₂ (CAS 170851-70-4). It was described in 1998 as a growth hormone secretagogue, a compound that stimulates growth hormone release by acting on the growth hormone secretagogue receptor (GHS-R1a, also called the ghrelin receptor), in the same receptor class as earlier peptides such as GHRP-6 and GHRP-2.\r\n\r\nResearchers were interested in its selectivity. In the original preclinical work, Ipamorelin released growth hormone without the ACTH and cortisol increases seen with some earlier secretagogues at comparable doses. It has since been used as a reference compound in research on GHS-R1a pharmacology.\r\n\r\nIpamorelin is not a licensed medicine in the UK and has no marketing authorisation for human or veterinary use. For more background, see the Ipamorelin vial page.\r\n\r\nPublished Research: Scope & Limits\r\nThe PubMed-indexed publications below are labelled by study type. They describe what was studied, not proven effects.\r\n\r\nRaun K et al. (1998), \"Ipamorelin, the first selective growth hormone secretagogue\", European Journal of Endocrinology.\r\nIn-vitro and animal study: growth hormone release in rat pituitary cells and in rat and swine models, compared with other secretagogues.\r\nGobburu JV et al. (1999), \"Pharmacokinetic-pharmacodynamic modeling of ipamorelin, a growth hormone releasing peptide, in human volunteers\", Pharmaceutical Research.\r\nClinical pharmacology study: modelling of plasma concentrations and growth hormone response in healthy volunteers. It is not a study of treatment outcomes.\r\nLimits of the evidence\r\nMost published Ipamorelin research is preclinical, and the human data are limited to pharmacology studies.\r\nThese studies do not establish Ipamorelin as safe or effective for any human or veterinary use.\r\nThe publications studied Ipamorelin itself. They are not studies of this pen kit or the pen format.\r\nResearchers should read the original publications for full methods, results and limitations.\r\nPen Kit Format\r\nThe kit supplies Ipamorelin in a 3ml pen device with five micro needles, as an alternative to the standard Ipamorelin research vial. Laboratories may use the format to study delivery-volume consistency and handling.\r\n\r\nThe pen format does not change the research-only status of the product.\r\n\r\nStorage & Handling\r\nStorage condition stated on the supplied COA for the Ipamorelin powder sample: −15 °C to −25 °C.\r\nKeep the pen and needles sealed in their packaging until use.\r\nDispose of used needles in a sharps container, following your laboratory's procedures.\r\nThe COA storage condition applies to the tested powder sample. The manufacturer documentation supplied does not include storage conditions, stability data or in-use stability for the finished pen. Researchers should follow their own validated laboratory procedures.\r\n\r\nIpamorelin Pen Kit FAQs\r\nWhat is included in the Ipamorelin pen kit?\r\nOne 3ml peptide pen containing Ipamorelin 10mg and five 32G micro needles (4mm). See Specifications & Contents.\r\n\r\nHow much does the kit cost?\r\nThe Ipamorelin 10mg Pen Kit is £59.50. UK delivery is free on orders of £50 or more.\r\n\r\nIs there a Certificate of Analysis?\r\nYes. The supplier's certificate for a tested Ipamorelin powder sample reports 98.6% HPLC purity, 0.6% total impurities, 100.9% peptide content and endotoxin below 1 EU/mg. These are results for the powder sample, not independently verified results for the finished pen kit. See Certificate of Analysis.\r\n\r\nWhat is the difference between the pen kit and the Ipamorelin vial?\r\nThe peptide is the same. The pen kit supplies it in a 3ml pen with micro needles, while the Ipamorelin vial is a lyophilised powder in a standard vial.\r\n\r\nIs Ipamorelin an approved medicine?\r\nNo. Ipamorelin is not a licensed medicine in the UK. This kit is sold as research material for laboratory use only.\r\n\r\nHow should the kit be stored?\r\nThe supplied COA gives −15 °C to −25 °C for the powder sample. No storage data for the finished pen were supplied. See Storage & Handling.\r\n\r\nWhat are the shipping policies?\r\nWe aim to ship the next working day after payment is verified, and we deliver within the UK only. Delivery costs £6.50 and is free on orders of £50 or more. Read the full shipping policy.\r\n\r\nMore questions? See our Pen Kit FAQ.",
+            "cas": "170851-70-4",
+            "molecularFormula": "C₃₈H₄₉N₉O₅ (PubChem)",
+            "molecularWeight": "711.90",
+            "sequence": "Aib-His-D-2-Nal-D-Phe-Lys-NH₂"
+        },
+        {
+            "id": "93",
+            "slug": "tesamorelin-pen-kit",
+            "name": "Tesamorelin Pen Kit",
+            "dose": "10mg",
+            "price": "£79.50",
+            "subtitle": "Tesamorelin 10mg · 3ml peptide pen",
+            "formula": "GHRH analogue",
+            "contents": [
+                "3ml Tesamorelin 10mg peptide pen",
+                "5 × 32G Micro Needles (4mm)"
+            ],
+            "tiers": [
+                {
+                    "qty": "1 Kit",
+                    "price": "£79.50",
+                    "each": "",
+                    "highlight": false,
+                    "id": "tesa-pen-1kit"
+                }
+            ],
+            "img": "/assets/images/products/tesamorelin-pen-kit.webp",
+            "image": "/assets/images/products/tesamorelin-pen-kit.webp",
+            "purity": "≥98.0% (HPLC)",
+            "appearance": "White lyophilised powder",
+            "storage": "−20 °C long-term; 2–8 °C short-term",
+            "chemDesc": "Research pen kit containing a 3ml Tesamorelin 10mg peptide pen and 5 × 32G 4mm micro needles.",
+            "cas": "",
+            "molecularFormula": "",
+            "molecularWeight": "",
+            "sequence": ""
+        },
+        {
+            "id": "94",
+            "slug": "pt-141-pen-kit",
+            "name": "PT-141 Pen Kit",
+            "dose": "10mg",
+            "price": "£59.50",
+            "subtitle": "PT-141 10mg · 3ml peptide pen",
+            "formula": "Melanocortin receptor agonist",
+            "contents": [
+                "3ml PT-141 10mg peptide pen",
+                "5 × 32G Micro Needles (4mm)"
+            ],
+            "tiers": [
+                {
+                    "qty": "1 Kit",
+                    "price": "£59.50",
+                    "each": "",
+                    "highlight": false,
+                    "id": "pt141-pen-1kit"
+                }
+            ],
+            "img": "/assets/images/products/pt-141-pen-kit.webp",
+            "image": "/assets/images/products/pt-141-pen-kit.webp",
+            "purity": "≥98.0% (HPLC)",
+            "appearance": "White lyophilised powder",
+            "storage": "−20 °C long-term; 2–8 °C short-term",
+            "chemDesc": "Research pen kit containing a 3ml PT-141 10mg peptide pen and 5 × 32G 4mm micro needles.",
+            "cas": "",
+            "molecularFormula": "",
+            "molecularWeight": "",
+            "sequence": ""
+        },
+        {
+            "id": "95",
+            "slug": "ghk-cu-pen-kit",
+            "name": "GHK-CU Pen Kit",
+            "dose": "50mg",
+            "price": "£59.50",
+            "subtitle": "Listed: GHK-CU 50mg + BPC-157 10mg + TB-500 10mg · 3ml peptide pen",
+            "formula": "GHK-CU · BPC-157 · TB-500",
+            "contents": [
+                "3ml GHK-CU peptide pen (listed: GHK-CU 50mg + BPC-157 10mg + TB-500 10mg)",
+                "5 × 32G Micro Needles (4mm)"
+            ],
+            "tiers": [
+                {
+                    "qty": "1 Kit",
+                    "price": "£59.50",
+                    "each": "",
+                    "highlight": false,
+                    "id": "ghk-pen-1kit"
+                }
+            ],
+            "img": "/assets/images/products/ghk-cu-pen-kit.webp",
+            "image": "/assets/images/products/ghk-cu-pen-kit.webp",
+            "purity": "≥98.0% (HPLC)",
+            "appearance": "White lyophilised powder",
+            "storage": "−20 °C long-term; 2–8 °C short-term",
+            "chemDesc": "Research pen kit containing one 3ml peptide pen with the ingredients listed on the packaging (GHK-CU 50mg, BPC-157 10mg, TB-500 10mg) and 5 × 32G 4mm micro needles.",
+            "cas": "",
+            "molecularFormula": "",
+            "molecularWeight": "",
+            "sequence": ""
+        },
+        {
+            "id": "96",
+            "slug": "cjc-1295-dac-pen-kit",
+            "name": "CJC-1295+DAC Pen Kit",
+            "dose": "5mg",
+            "price": "£79.50",
+            "subtitle": "CJC-1295 + DAC 5mg · 3ml peptide pen",
+            "formula": "GHRH analogue with DAC",
+            "contents": [
+                "3ml CJC-1295 + DAC 5mg peptide pen",
+                "5 × 32G Micro Needles (4mm)"
+            ],
+            "tiers": [
+                {
+                    "qty": "1 Kit",
+                    "price": "£79.50",
+                    "each": "",
+                    "highlight": false,
+                    "id": "cjc-pen-1kit"
+                }
+            ],
+            "img": "/assets/images/products/cjc-1295-dac-pen-kit.webp",
+            "image": "/assets/images/products/cjc-1295-dac-pen-kit.webp",
+            "purity": "≥98.0% (HPLC)",
+            "appearance": "White lyophilised powder",
+            "storage": "−20 °C long-term; 2–8 °C short-term",
+            "chemDesc": "Research pen kit containing a 3ml CJC-1295 + DAC 5mg peptide pen and 5 × 32G 4mm micro needles.",
+            "cas": "",
+            "molecularFormula": "",
+            "molecularWeight": "",
+            "sequence": ""
+        },
+        {
+            "id": "97",
+            "slug": "nad-pen-kit",
+            "name": "NAD+ Peptide Pen Kit",
+            "dose": "500mg",
+            "price": "£59.50",
+            "subtitle": "NAD+ 500mg · 3ml pen",
+            "formula": "Oxidised coenzyme",
+            "contents": [
+                "3ml NAD+ 500mg pen",
+                "5 × 32G Micro Needles (4mm)"
+            ],
+            "tiers": [
+                {
+                    "qty": "1 Kit",
+                    "price": "£59.50",
+                    "each": "",
+                    "highlight": false,
+                    "id": "nad-pen-1kit"
+                }
+            ],
+            "img": "/assets/images/products/nad-pen-kit.webp",
+            "image": "/assets/images/products/nad-pen-kit.webp",
+            "purity": "≥98.0% (HPLC)",
+            "appearance": "White lyophilised powder",
+            "storage": "−20 °C long-term; 2–8 °C short-term",
+            "chemDesc": "Research pen kit containing a 3ml NAD+ 500mg pen and 5 × 32G 4mm micro needles.",
+            "cas": "53-84-9",
+            "molecularFormula": "C₂₁H₂₇N₇O₁₄P₂",
+            "molecularWeight": "663.43 g/mol",
+            "sequence": ""
+        },
+        {
+            "id": "98",
+            "slug": "tirzepatide-pen-kit",
+            "name": "Tirzepatide Pen Kit",
+            "dose": "40mg",
+            "price": "£120",
+            "subtitle": "Tirzepatide 40mg · 3ml peptide pen",
+            "formula": "GIP / GLP-1 receptor agonist",
+            "contents": [
+                "3ml Tirzepatide 40mg peptide pen",
+                "5 × 32G Micro Needles (4mm)"
+            ],
+            "tiers": [
+                {
+                    "qty": "1 Kit",
+                    "price": "£120",
+                    "each": "",
+                    "highlight": false,
+                    "id": "tirz-pen-1kit"
+                }
+            ],
+            "img": "/assets/images/products/tirzepatide-pen-kit.webp",
+            "image": "/assets/images/products/tirzepatide-pen-kit.webp",
+            "purity": "≥98.0% (HPLC)",
+            "appearance": "White lyophilised powder",
+            "storage": "−20 °C long-term; 2–8 °C short-term",
+            "chemDesc": "Research pen kit containing a 3ml Tirzepatide 40mg peptide pen and 5 × 32G 4mm micro needles.",
+            "cas": "",
+            "molecularFormula": "C₂₂₅H₃₄₈N₄₈O₆₈",
+            "molecularWeight": "4813.50 g/mol",
+            "sequence": ""
+        },
+        {
+            "id": "99",
+            "slug": "mot-c-pen-kit",
+            "name": "MOT-C Pen Kit",
+            "dose": "",
+            "subtitle": "",
+            "formula": "",
+            "contents": [],
+            "tiers": [],
+            "cas": "",
+            "purity": "≥98.0% (HPLC)",
+            "molecularFormula": "",
+            "molecularWeight": "",
+            "sequence": "",
+            "appearance": "White lyophilised powder",
+            "storage": "−20 °C long-term; 2–8 °C short-term",
+            "chemDesc": ""
+        },
         {
             "id": "86",
             "slug": "retatrutide-pen-kit",
@@ -59,9 +301,9 @@
             "appearance": "Lyophilised cartridge + adjustable pen delivery system",
             "storage": "−20 °C long-term; 2–8 °C reconstituted",
             "chemDesc": "Complete precision research pen system with high purity Retatrutide lyophilised cartridge and diluent.",
-            "cas": "2381272-89-3",
+            "cas": "2381089-83-2",
             "molecularFormula": "GLP-1 · GIP · Glucagon",
-            "molecularWeight": "",
+            "molecularWeight": "4731.33 g/mol",
             "sequence": ""
         },
         {

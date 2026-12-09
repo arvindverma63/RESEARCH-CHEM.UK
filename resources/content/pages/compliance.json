@@ -1,23 +1,24 @@
 {
   "meta": {
-    "title": "About & Compliance — Research-Chem.uk",
-    "description": "About Research-Chem.uk — our commitment to research-grade quality, regulatory compliance, and responsible supply of laboratory compounds in the United Kingdom."
+    "title": "About Research-Chem.uk – UK Supplier & Compliance",
+    "description": "About Research-Chem.uk — our commitment to research-grade quality, regulatory compliance, and responsible supply of laboratory compounds in the United Kingdom.",
+    "last_updated": "3 December 2026"
   },
   "hero": {
-    "eyebrow": "About Research-Chem.uk",
-    "heading": "Research-Grade Quality. Uncompromising Standards.",
-    "subheading": "We supply verified, high-purity research compounds exclusively to qualified laboratory professionals across the United Kingdom."
+    "eyebrow": "Research-Grade Quality. Documented Standards.",
+    "heading": "About Research-Chem.uk & Compliance",
+    "subheading": "We supply laboratory research compounds exclusively to qualified laboratory professionals across the United Kingdom."
   },
   "about": {
     "heading": "Who We Are",
     "body": [
       {
         "id": "ab1",
-        "text": "Research-Chem.uk is operated by Paul Stromberg, sole trader, trading as Research-Chem.uk, registered in England and Wales. We supply laboratory research compounds, peptides, SARMs, and associated research equipment with a singular focus: providing the scientific research community with the highest-purity compounds available, backed by full Certificate of Analysis documentation for every batch."
+        "text": "Research-Chem.uk is a trading name of Paul Stromberg, a sole trader based in Abergavenny, Wales, United Kingdom. We supply laboratory research compounds, peptides, SARMs, and associated research equipment to the scientific research community."
       },
       {
         "id": "ab2",
-        "text": "We have extensive experience in the research chemicals sector and maintain rigorous quality control processes at every stage — from sourcing through to fulfilment. Every compound we supply is independently tested and verified before it reaches our customers."
+        "text": "Purity results from the Certificates of Analysis we hold are published on our COA page, so researchers can review them before ordering. A COA for your order can be requested by contacting us with your order reference."
       }
     ]
   },
@@ -50,7 +51,7 @@
       "id": "d5",
       "icon": "hazard",
       "heading": "Handling & Safety",
-      "body": "All research compounds must be handled by trained personnel using appropriate personal protective equipment (PPE) in a properly equipped laboratory environment. Compounds must be stored in accordance with the conditions specified on each product's Certificate of Analysis and Safety Data Sheet."
+      "body": "All research compounds must be handled by trained personnel using appropriate personal protective equipment (PPE) in a properly equipped laboratory environment. Compounds must be stored in accordance with the conditions specified on each product's Certificate of Analysis. Safety Data Sheets are available on request."
     },
     {
       "id": "d6",
@@ -64,13 +65,13 @@
     "points": [
       {
         "id": "q1",
-        "label": "Independent Third-Party Testing",
-        "detail": "Every batch is tested by accredited independent laboratories before dispatch."
+        "label": "HPLC Purity Testing",
+        "detail": "Purity is tested by HPLC and documented on each published Certificate of Analysis."
       },
       {
         "id": "q2",
         "label": "Certificate of Analysis (COA)",
-        "detail": "Full COA documentation available for every product and batch number."
+        "detail": "Certificates of Analysis are published on our COA page for the products listed there. A COA for your order can be requested with your order reference."
       },
       {
         "id": "q3",
@@ -79,13 +80,13 @@
       },
       {
         "id": "q4",
-        "label": "Secure Cold-Chain Storage",
-        "detail": "Temperature-controlled storage and packaging to preserve compound integrity."
+        "label": "Controlled Storage",
+        "detail": "Compounds are stored as specified on each Certificate of Analysis and dispatched in protective packaging."
       },
       {
         "id": "q5",
-        "label": "Batch Traceability",
-        "detail": "Full batch traceability from synthesis through to customer delivery."
+        "label": "Batch Documentation",
+        "detail": "Each published COA shows its test or report date, and the batch number where the certificate states one."
       },
       {
         "id": "q6",
@@ -99,7 +100,7 @@
     "body": [
       {
         "id": "l1",
-        "text": "Research-Chem.uk operates in full compliance with United Kingdom law. The sale of research chemicals for laboratory use is a lawful activity in the UK when conducted responsibly and with appropriate safeguards."
+        "text": "Research-Chem.uk supplies compounds for laboratory research only and operates under United Kingdom law. The sale of research chemicals for laboratory use is a lawful activity in the UK when conducted responsibly and with appropriate safeguards."
       },
       {
         "id": "l2",

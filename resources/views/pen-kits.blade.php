@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Retatrutide Pen Kit UK — Reta Pen, Peptide Pens & Research Kits | Research-Chem.uk')
-@section('meta_description', 'Buy Retatrutide pen kits (Reta pen), Wolverine, and GLOW GHK-CU peptide pen kits in the UK. Bestselling research compound kits with micro pin injector pen. Shipped next working day.')
+@section('title', 'Peptide Pen Kits UK – Reta Pen, Wolverine & GLOW Kits')
+@section('meta_description', 'Peptide pen kits in the UK: Retatrutide 40mg (Reta pen), Wolverine 20mg and GLOW GHK-CU 70mg, with component COAs. Free UK delivery, next-day dispatch.')
 
 @section('json_ld')
 @include('partials.category-schema', [
     'items' => $content['PRODUCTS'] ?? [],
     'catName' => 'Pen Kits',
     'catUrl' => route('pen-kits'),
-    'catDesc' => 'Buy Retatrutide pen kits (Reta pen), Wolverine, and GLOW GHK-CU peptide pen kits in the UK. Bestselling research compound kits with micro pin injector pen. Shipped next working day.',
+    'catDesc' => 'Peptide pen kits in the UK: Retatrutide 40mg (Reta pen), Wolverine 20mg and GLOW GHK-CU 70mg, with component COAs. Free UK delivery, next-day dispatch.',
 ])
 @endsection
 
@@ -242,7 +242,12 @@
                                     <button type="button" @click="selectedTierQty = '{{ $tier['qty'] }}'" class="pen-tier-btn"
                                         :class="{ 'active': currentTier.qty === '{{ $tier['qty'] }}' }">
                                         <span class="pen-tier-price">
-                                            {{ $tier['price'] }}
+                                            @if($salePercent)
+                                                <span class="sale-was">{{ $tier['price'] }}</span>
+                                                <span class="sale-now">{{ \App\Services\SaleService::priceLabel($tier['price']) }}</span>
+                                            @else
+                                                {{ $tier['price'] }}
+                                            @endif
                                         </span>
                                         <span class="pen-tier-sub">
                                             {{ $tier['qty'] }}{{ !empty($tier['each']) ? ' · ' . $tier['each'] : '' }}
@@ -259,7 +264,12 @@
                                     <button type="button" @click="selectedTierQty = '{{ $qLabel }}'" class="pen-tier-btn"
                                         :class="{ 'active': selectedTierQty === '{{ $qLabel }}' }">
                                         <span class="pen-tier-price">
-                                            {{ $defaultPrices[$tQty] }}
+                                            @if($salePercent)
+                                                <span class="sale-was">{{ $defaultPrices[$tQty] }}</span>
+                                                <span class="sale-now">{{ \App\Services\SaleService::priceLabel($defaultPrices[$tQty]) }}</span>
+                                            @else
+                                                {{ $defaultPrices[$tQty] }}
+                                            @endif
                                         </span>
                                         <span class="pen-tier-sub">
                                             {{ $qLabel }}{{ !empty($defaultEaches[$tQty]) ? ' · ' . $defaultEaches[$tQty] : '' }}
@@ -331,12 +341,6 @@
 
                             <div x-show="chemOpen" x-cloak x-collapse
                                 style="background-color: #f4f8ff; border: 1px solid #c8daf5; border-radius: 4px; padding: 10px 12px; margin-top: 6px;">
-                                @if(!empty($kit['chemDesc']))
-                                    <p
-                                        style="font-size: 0.62rem; color: #2a3a50; line-height: 1.55; margin: 0 0 8px; font-style: italic;">
-                                        {{ $kit['chemDesc'] }}
-                                    </p>
-                                @endif
                                 <table style="width: 100%; border-collapse: collapse; font-size: 0.6rem;">
                                     <tbody>
                                         @if(!empty($kit['cas']))

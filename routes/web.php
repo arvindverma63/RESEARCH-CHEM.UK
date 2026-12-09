@@ -60,7 +60,9 @@ Route::get('/products/{id}', [ProductController::class, 'show'])->name('products
 
 Route::get('/faq', [FaqController::class, 'index'])->name('faq');
 Route::get('/coa', [CoaController::class, 'index'])->name('coa');
-Route::get('/compliance', [ComplianceController::class, 'index'])->name('compliance');
+Route::get('/about-compliance', [ComplianceController::class, 'index'])->name('compliance');
+// Old URL: permanent redirect so existing links and search rankings carry over to /about-compliance.
+Route::permanentRedirect('/compliance', '/about-compliance');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::get('/contact/captcha', [ContactController::class, 'refreshCaptcha'])->name('contact.captcha');
 Route::post('/contact', [ContactController::class, 'submit'])->name('contact.submit');
@@ -100,6 +102,7 @@ Route::prefix('admin')->group(function () {
         Route::get('/orders', [App\Http\Controllers\Admin\OrderController::class, 'index'])->name('admin.orders.index');
         Route::get('/orders/{id}', [App\Http\Controllers\Admin\OrderController::class, 'show'])->name('admin.orders.show');
         Route::post('/orders/{id}/status', [App\Http\Controllers\Admin\OrderController::class, 'updateStatus'])->name('admin.orders.status');
+        Route::post('/orders/{id}/resend-mail', [App\Http\Controllers\Admin\OrderController::class, 'resendMail'])->name('admin.orders.resend-mail');
         Route::delete('/orders/{id}', [App\Http\Controllers\Admin\OrderController::class, 'destroy'])->name('admin.orders.destroy');
 
         // Leads & Inquiries Management
@@ -117,6 +120,7 @@ Route::prefix('admin')->group(function () {
         ]);
 
         // Blog Management
+        Route::post('/blog-upload-image', [App\Http\Controllers\Admin\BlogPostController::class, 'uploadImage'])->name('admin.blog.upload-image');
         Route::resource('blog', App\Http\Controllers\Admin\BlogPostController::class, ['as' => 'admin']);
         Route::patch('/blog/{blog}/toggle', [App\Http\Controllers\Admin\BlogPostController::class, 'togglePublish'])->name('admin.blog.toggle');
         Route::get('/blog-comments', [App\Http\Controllers\Admin\BlogCommentController::class, 'index'])->name('admin.blog-comments.index');
@@ -130,6 +134,7 @@ Route::prefix('admin')->group(function () {
         Route::put('/settings/mail', [App\Http\Controllers\Admin\SettingController::class, 'updateMail'])->name('admin.settings.mail');
         Route::post('/settings/mail/test', [App\Http\Controllers\Admin\SettingController::class, 'sendTestMail'])->name('admin.settings.mail.test');
         Route::put('/settings/captcha', [App\Http\Controllers\Admin\SettingController::class, 'updateCaptcha'])->name('admin.settings.captcha');
+        Route::put('/settings/sale', [App\Http\Controllers\Admin\SettingController::class, 'updateSale'])->name('admin.settings.sale');
     });
 });
 

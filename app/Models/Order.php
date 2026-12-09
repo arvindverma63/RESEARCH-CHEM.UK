@@ -38,7 +38,35 @@ class Order extends Model
         'discount_pence' => 'integer',
         'total_pence' => 'integer',
         'placed_at' => 'datetime',
+        'admin_mail_sent_at' => 'datetime',
+        'customer_mail_sent_at' => 'datetime',
     ];
+
+    /**
+     * Notification email status for 'admin' or 'customer':
+     * ['status' => sent|failed|skipped|unknown, 'label', 'class', 'at' => ?Carbon, 'error' => ?string]
+     */
+    public function mailStatus(string $type): array
+    {
+        $status = $this->getAttribute("{$type}_mail_status") ?: 'unknown';
+
+        return [
+            'status' => $status,
+            'label' => match ($status) {
+                'sent' => 'Sent',
+                'failed' => 'Failed',
+                'skipped' => 'Not sent',
+                default => 'Unknown',
+            },
+            'class' => match ($status) {
+                'sent' => 'bg-emerald-100 text-emerald-800 border-emerald-300',
+                'failed' => 'bg-rose-100 text-rose-800 border-rose-300',
+                default => 'bg-slate-100 text-slate-600 border-slate-300',
+            },
+            'at' => $this->getAttribute("{$type}_mail_sent_at"),
+            'error' => $this->getAttribute("{$type}_mail_error"),
+        ];
+    }
 
     public function getTotalFormattedAttribute(): string
     {

@@ -11,6 +11,39 @@
 @section('title', $legalTitle)
 @section('meta_description', $content['meta']['description'] ?? 'Legal policies and documentation for Research-Chem.uk.')
 
+@section('json_ld')
+@php
+    // WebPage + BreadcrumbList for every legal page (shared template).
+    $legalHeading = $content['hero']['heading'] ?? $pageTitle;
+    $legalSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'WebPage',
+                '@id' => url()->current() . '#webpage',
+                'url' => url()->current(),
+                'name' => $legalTitle,
+                'description' => $content['meta']['description'] ?? '',
+                'isPartOf' => ['@id' => url('/') . '/#website'],
+                'publisher' => ['@id' => url('/') . '/#organization'],
+                'breadcrumb' => ['@id' => url()->current() . '#breadcrumb'],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                '@id' => url()->current() . '#breadcrumb',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => url('/')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => $legalHeading, 'item' => url()->current()],
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">
+@json($legalSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT)
+</script>
+@endsection
+
 @section('content')
 <!-- Header Banner -->
 <div class="bg-slate-50 border-b border-slate-200 py-10 lg:py-14">
@@ -58,6 +91,28 @@
                 </div>
             </section>
         @endforeach
+
+        {{-- Related policies: links to the other legal pages (the current one is left out), the FAQ and Contact. --}}
+        @php
+            $relatedPages = [
+                'shipping-policy' => 'Shipping Policy',
+                'refund-policy' => 'Refund & Returns Policy',
+                'terms-conditions' => 'Terms & Conditions',
+                'privacy-policy' => 'Privacy Policy',
+                'cookie-policy' => 'Cookie Policy',
+                'acceptable-use' => 'Acceptable Use Policy',
+                'disclaimer' => 'Research Disclaimer',
+            ];
+            unset($relatedPages[$slug]);
+        @endphp
+        <nav aria-label="Related policies" class="border-t border-slate-100 pt-6 text-sm text-slate-600 font-sans">
+            <span class="font-semibold text-slate-800">Related policies:</span>
+            @foreach($relatedPages as $relSlug => $relName)
+                <a href="{{ route('legal.' . $relSlug) }}" class="text-blue-700 hover:underline">{{ $relName }}</a>&nbsp;&middot;
+            @endforeach
+            <a href="{{ route('faq') }}" class="text-blue-700 hover:underline">FAQ</a>&nbsp;&middot;
+            <a href="{{ route('contact') }}" class="text-blue-700 hover:underline">Contact</a>
+        </nav>
     </div>
 </div>
 @endsection

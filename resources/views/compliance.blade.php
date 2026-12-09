@@ -1,7 +1,64 @@
 @extends('layouts.app')
 
-@section('title', 'About & Compliance — Research-Chem.uk')
+@section('title', $content['meta']['title'] ?? 'About Research-Chem.uk – UK Supplier & Compliance')
 @section('meta_description', $content['meta']['description'] ?? 'About Research-Chem.uk — our commitment to research-grade quality, regulatory compliance, and responsible supply of laboratory compounds in the United Kingdom.')
+
+@section('json_ld')
+@php
+    // AboutPage + BreadcrumbList, pointing at the same #organization entity the homepage defines.
+    // Organisation facts match the homepage OnlineStore node and the operator named on this page.
+    $aboutSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'AboutPage',
+                '@id' => route('compliance') . '#webpage',
+                'url' => route('compliance'),
+                'name' => $content['meta']['title'] ?? 'About Research-Chem.uk – UK Supplier & Compliance',
+                'description' => $content['meta']['description'] ?? '',
+                'isPartOf' => ['@id' => url('/') . '/#website'],
+                'about' => ['@id' => url('/') . '/#organization'],
+                'mainEntity' => ['@id' => url('/') . '/#organization'],
+                'breadcrumb' => ['@id' => route('compliance') . '#breadcrumb'],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                '@id' => route('compliance') . '#breadcrumb',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => url('/')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'About & Compliance', 'item' => route('compliance')],
+                ],
+            ],
+            [
+                '@type' => 'OnlineStore',
+                '@id' => url('/') . '/#organization',
+                'name' => 'Research-Chem.uk',
+                'url' => url('/'),
+                'logo' => ['@type' => 'ImageObject', 'url' => asset('icons/icon-512.png'), 'width' => 512, 'height' => 512],
+                'email' => 'info@research-chem.uk',
+                'telephone' => '+447500769344',
+                'address' => [
+                    '@type' => 'PostalAddress',
+                    'streetAddress' => '4 Grove Avenue, Llanfoist',
+                    'addressLocality' => 'Abergavenny',
+                    'postalCode' => 'NP7 9NB',
+                    'addressCountry' => 'GB',
+                ],
+                'areaServed' => 'GB',
+                'founder' => ['@type' => 'Person', 'name' => 'Paul Stromberg'],
+                'sameAs' => [
+                    'https://www.instagram.com/researchchem.uk/',
+                    'https://www.facebook.com/researchchemcouk',
+                    'https://x.com/researchchemuk2',
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">
+@json($aboutSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT)
+</script>
+@endsection
 
 @section('content')
 <!-- Header Banner -->
@@ -20,8 +77,11 @@
             {{ $content['hero']['heading'] ?? 'Research-Grade Quality. Uncompromising Standards.' }}
         </h1>
         <p class="text-base sm:text-lg text-blue-100/90 leading-relaxed font-sans">
-            {{ $content['hero']['subheading'] ?? 'We supply verified, high-purity research compounds exclusively to qualified laboratory professionals across the United Kingdom.' }}
+            {{ $content['hero']['subheading'] ?? 'We supply laboratory research compounds exclusively to qualified laboratory professionals across the United Kingdom.' }}
         </p>
+        @if(!empty($content['meta']['last_updated']))
+            <p class="text-xs text-blue-200 mt-3 font-sans">Last updated: {{ $content['meta']['last_updated'] }}</p>
+        @endif
     </div>
 </div>
 
@@ -31,9 +91,9 @@
         <div class="flex items-start gap-4">
             <i data-lucide="alert-triangle" class="w-6 h-6 text-amber-700 shrink-0 mt-0.5"></i>
             <div>
-                <h3 class="text-sm font-bold text-amber-950 uppercase tracking-wider mb-1">
+                <h2 class="text-sm font-bold text-amber-950 uppercase tracking-wider mb-1">
                     Crucial Compliance Notice
-                </h3>
+                </h2>
                 <p class="text-xs sm:text-sm text-amber-900 leading-relaxed font-sans">
                     All compounds, peptides, SARMs, and products sold by Research-Chem.uk are strictly intended for in-vitro laboratory research purposes only. They are not intended for human consumption, veterinary use, or any clinical application whatsoever.
                 </p>
@@ -56,6 +116,7 @@
                 @foreach($content['about']['body'] ?? [] as $para)
                     <p>{{ is_array($para) ? ($para['text'] ?? '') : $para }}</p>
                 @endforeach
+                <p>Our range covers <a href="{{ route('peptides') }}" class="text-blue-700 hover:underline">Peptide Vials</a>, <a href="{{ route('sarms') }}" class="text-blue-700 hover:underline">SARMs</a> and <a href="{{ route('pen-kits') }}" class="text-blue-700 hover:underline">Pen Kits</a>. Published certificates are listed on our <a href="{{ route('coa') }}" class="text-blue-700 hover:underline">Certificate of Analysis page</a>.</p>
             </div>
         </div>
     @endif
@@ -105,7 +166,7 @@
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-3">
                         <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
                         <div>
-                            <h4 class="text-sm font-bold text-slate-900">{{ $pt['label'] }}</h4>
+                            <h3 class="text-sm font-bold text-slate-900">{{ $pt['label'] }}</h3>
                             <p class="text-xs text-slate-600 mt-0.5">{{ $pt['detail'] }}</p>
                         </div>
                     </div>
@@ -124,15 +185,16 @@
                 @foreach($content['legal']['body'] ?? [] as $para)
                     <p>{{ is_array($para) ? ($para['text'] ?? '') : $para }}</p>
                 @endforeach
+                <p>Please read our <a href="{{ route('legal.terms-conditions') }}" class="text-blue-700 hover:underline">Terms &amp; Conditions</a>, <a href="{{ route('legal.acceptable-use') }}" class="text-blue-700 hover:underline">Acceptable Use Policy</a>, <a href="{{ route('legal.shipping-policy') }}" class="text-blue-700 hover:underline">Shipping Policy</a> (UK delivery only) and <a href="{{ route('legal.refund-policy') }}" class="text-blue-700 hover:underline">Refund &amp; Returns Policy</a>.</p>
             </div>
         </div>
     @endif
 
     <!-- Contact note -->
     <div class="p-8 rounded-2xl bg-blue-50 border border-blue-200 text-center">
-        <h3 class="text-lg font-bold text-blue-950 mb-2" style="font-family: var(--font-heading);">
+        <h2 class="text-lg font-bold text-blue-950 mb-2" style="font-family: var(--font-heading);">
             {{ $content['contact']['heading'] ?? 'Compliance Enquiries' }}
-        </h3>
+        </h2>
         <p class="text-sm text-blue-900/80 mb-6 font-sans">
             {{ $content['contact']['body'] ?? 'For compliance-related enquiries, requests for Safety Data Sheets, or Certificate of Analysis documentation, please contact our team directly.' }}
         </p>

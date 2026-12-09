@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Services\OrderMailer;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -65,6 +66,28 @@ class OrderController extends Controller
 
         return redirect()->route('admin.orders.show', $order->id)
             ->with('success', "Order #{$order->ref} updated to status '{$order->status_label}'.");
+    }
+
+    /**
+     * Retry an order notification email ('admin' or 'customer') and record the result.
+     */
+    public function resendMail(Request $request, int $id, OrderMailer $mailer)
+    {
+        $order = Order::findOrFail($id);
+        $validated = $request->validate(['type' => 'required|in:admin,customer']);
+        $type = $validated['type'];
+        $label = $type === 'admin' ? 'Admin notification' : 'Customer confirmation';
+
+        $status = $mailer->send($order, $type);
+        $order->refresh();
+
+        if ($status === 'sent') {
+            return redirect()->route('admin.orders.show', $order->id)
+                ->with('success', "{$label} email for #{$order->ref} sent.");
+        }
+
+        return redirect()->route('admin.orders.show', $order->id)
+            ->with('error', "{$label} email for #{$order->ref} was not sent: " . ($order->getAttribute("{$type}_mail_error") ?: $status));
     }
 
     public function destroy(int $id)

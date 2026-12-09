@@ -79,7 +79,7 @@
                   <li>Cardiovascular research: experimental vascular and cardiac models</li>
                   <li>Ocular research: investigation of corneal and ocular repair processes</li>
                   <li>Musculoskeletal research: experimental tissue and connective-tissue models</li>
-                  <li>Comparative peptide research: comparison of peptide fragments and related biological sequences</li>
+                  <li>Comparative peptide research: comparison of peptide fragments and related biological sequences, including unrelated peptides such as <a href="/products/bpc-157" class="text-blue-700 hover:underline">BPC-157</a></li>
                 </ul>
                 <p class="text-sm text-muted-foreground leading-relaxed mt-3">These applications describe areas of scientific investigation rather than established medical uses.</p>
               </section>

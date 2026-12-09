@@ -1,7 +1,69 @@
 @extends('layouts.app')
 
-@section('title', 'Contact Us — Research-Chem.uk')
+@section('title', 'Contact Research-Chem.uk – Orders, COAs & Support (UK)')
 @section('meta_description', 'Get in touch with Research-Chem.uk for inquiries regarding research compounds, batch documentation, or laboratory orders.')
+
+@section('json_ld')
+@php
+    // ContactPage + BreadcrumbList, with the organisation's ContactPoint. Values match the details shown on this page
+    // and the OnlineStore node on the homepage / About page (same @id).
+    $contactSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'ContactPage',
+                '@id' => route('contact') . '#webpage',
+                'url' => route('contact'),
+                'name' => 'Contact Research-Chem.uk',
+                'isPartOf' => ['@id' => url('/') . '/#website'],
+                'about' => ['@id' => url('/') . '/#organization'],
+                'mainEntity' => ['@id' => url('/') . '/#organization'],
+                'breadcrumb' => ['@id' => route('contact') . '#breadcrumb'],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                '@id' => route('contact') . '#breadcrumb',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => url('/')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Contact', 'item' => route('contact')],
+                ],
+            ],
+            [
+                '@type' => 'OnlineStore',
+                '@id' => url('/') . '/#organization',
+                'name' => 'Research-Chem.uk',
+                'url' => url('/'),
+                'email' => 'info@research-chem.uk',
+                'telephone' => '+447500769344',
+                'address' => [
+                    '@type' => 'PostalAddress',
+                    'streetAddress' => '4 Grove Avenue, Llanfoist',
+                    'addressLocality' => 'Abergavenny',
+                    'postalCode' => 'NP7 9NB',
+                    'addressCountry' => 'GB',
+                ],
+                'contactPoint' => [
+                    '@type' => 'ContactPoint',
+                    'contactType' => 'customer service',
+                    'email' => 'info@research-chem.uk',
+                    'telephone' => '+447500769344',
+                    'areaServed' => 'GB',
+                    'availableLanguage' => 'English',
+                    'hoursAvailable' => [
+                        '@type' => 'OpeningHoursSpecification',
+                        'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                        'opens' => '09:00',
+                        'closes' => '17:00',
+                    ],
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">
+@json($contactSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT)
+</script>
+@endsection
 
 @section('content')
 <!-- Header Banner -->
@@ -14,10 +76,10 @@
         </nav>
 
         <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3" style="font-family: var(--font-heading);">
-            Contact Our Laboratory Team
+            Contact Research-Chem.uk
         </h1>
         <p class="text-base text-slate-600 max-w-2xl leading-relaxed font-sans">
-            Have questions regarding compound specifications, batch COAs, order status or laboratory delivery? Send us a message and our support team will respond within 24 business hours.
+            Have questions regarding compound specifications, <a href="{{ route('coa') }}" class="text-blue-700 hover:underline">batch COAs</a>, order status or <a href="{{ route('legal.shipping-policy') }}" class="text-blue-700 hover:underline">delivery</a>? Send us a message and our team will respond within 24 business hours.
         </p>
     </div>
 </div>
@@ -97,9 +159,9 @@
                 <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white mb-4" style="background-color: #0052a3;">
                     <i data-lucide="map-pin" class="w-5 h-5"></i>
                 </div>
-                <h3 class="text-base font-bold text-slate-900 mb-2" style="font-family: var(--font-heading);">
-                    Laboratory Address
-                </h3>
+                <h2 class="text-base font-bold text-slate-900 mb-2" style="font-family: var(--font-heading);">
+                    Business Address
+                </h2>
                 <p class="text-sm text-slate-600 leading-relaxed font-sans">
                     4 Grove Avenue, Llanfoist<br>
                     Abergavenny, NP7 9NB<br>
@@ -111,9 +173,9 @@
                 <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white mb-4" style="background-color: #0052a3;">
                     <i data-lucide="mail" class="w-5 h-5"></i>
                 </div>
-                <h3 class="text-base font-bold text-slate-900 mb-2" style="font-family: var(--font-heading);">
+                <h2 class="text-base font-bold text-slate-900 mb-2" style="font-family: var(--font-heading);">
                     Direct Email
-                </h3>
+                </h2>
                 <p class="text-sm text-slate-600 leading-relaxed font-sans mb-2">
                     For orders, batch documentation and technical inquiries:
                 </p>
@@ -126,9 +188,9 @@
                 <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white mb-4" style="background-color: #0052a3;">
                     <i data-lucide="phone" class="w-5 h-5"></i>
                 </div>
-                <h3 class="text-base font-bold text-slate-900 mb-2" style="font-family: var(--font-heading);">
+                <h2 class="text-base font-bold text-slate-900 mb-2" style="font-family: var(--font-heading);">
                     Telephone
-                </h3>
+                </h2>
                 <p class="text-sm text-slate-600 leading-relaxed font-sans mb-2">
                     Available during operating hours for order and dispatch queries:
                 </p>
@@ -141,11 +203,11 @@
                 <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white mb-4" style="background-color: #0052a3;">
                     <i data-lucide="clock" class="w-5 h-5"></i>
                 </div>
-                <h3 class="text-base font-bold text-slate-900 mb-2" style="font-family: var(--font-heading);">
+                <h2 class="text-base font-bold text-slate-900 mb-2" style="font-family: var(--font-heading);">
                     Operating Hours
-                </h3>
+                </h2>
                 <p class="text-sm text-slate-600 leading-relaxed font-sans">
-                    Monday &ndash; Friday: 09:00 &ndash; 17:00 GMT<br>
+                    Monday &ndash; Friday: 09:00 &ndash; 17:00 (UK time)<br>
                     Weekends &amp; UK Holidays: Closed
                 </p>
             </div>
@@ -154,9 +216,9 @@
                 <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white mb-4" style="background-color: #0052a3;">
                     <i data-lucide="share-2" class="w-5 h-5"></i>
                 </div>
-                <h3 class="text-base font-bold text-slate-900 mb-2" style="font-family: var(--font-heading);">
+                <h2 class="text-base font-bold text-slate-900 mb-2" style="font-family: var(--font-heading);">
                     Connect With Us
-                </h3>
+                </h2>
                 <p class="text-sm text-slate-600 leading-relaxed font-sans mb-4">
                     Follow Research-Chem.uk for batch updates and product announcements:
                 </p>
@@ -196,6 +258,28 @@
                             <span>@@researchchemuk2</span>
                         </a>
                     </li>
+                    <li>
+                        <a href="https://t.me/researchchemukpeptide"
+                           target="_blank" rel="noopener noreferrer me"
+                           aria-label="Join Research-Chem.uk on Telegram"
+                           class="flex items-center gap-3 text-sm font-bold text-blue-700 hover:underline">
+                            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                            </svg>
+                            <span>t.me/researchchemukpeptide</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/@Researchchemuk"
+                           target="_blank" rel="noopener noreferrer me"
+                           aria-label="Watch Research-Chem.uk on YouTube"
+                           class="flex items-center gap-3 text-sm font-bold text-blue-700 hover:underline">
+                            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                            <span>@@Researchchemuk</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -207,14 +291,22 @@
                     Send an Inquiry
                 </h2>
                 <p class="text-sm text-slate-500 mb-8 font-sans">
-                    Fill in the form below and we will get back to you promptly.
+                    Fill in the form below and we will get back to you promptly. Many questions are already answered in our <a href="{{ route('faq') }}" class="text-blue-700 hover:underline">FAQ</a>, <a href="{{ route('legal.shipping-policy') }}" class="text-blue-700 hover:underline">Shipping Policy</a> and <a href="{{ route('legal.refund-policy') }}" class="text-blue-700 hover:underline">Refund Policy</a>.
                 </p>
+
+                {{-- Shown after a non-JavaScript submission (the controller redirects back with this message). --}}
+                @if(session('success'))
+                    <div class="p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-start gap-3 mb-6">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <p class="text-sm font-semibold">{{ session('success') }}</p>
+                    </div>
+                @endif
 
                 <!-- Success Alert -->
                 <div x-show="sent" x-cloak class="p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-start gap-3 mb-6">
                     <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
                     <div>
-                        <h4 class="font-bold text-sm">Message Sent Successfully</h4>
+                        <h3 class="font-bold text-sm">Message Sent Successfully</h3>
                         <p class="text-xs text-emerald-700 mt-1">Thank you for your enquiry. A member of our team will review your message and reply via email shortly.</p>
                     </div>
                 </div>
@@ -225,7 +317,7 @@
                     <span x-text="errorMsg"></span>
                 </div>
 
-                <form @submit.prevent="submitForm($event)" class="space-y-6">
+                <form method="POST" action="{{ route('contact.submit') }}" @submit.prevent="submitForm($event)" class="space-y-6">
                     @csrf
                     <!-- Honeypot Bot Traps -->
                     <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -352,6 +444,8 @@
 
                     <div>
                         <button type="submit"
+                                aria-label="Send message"
+                                :aria-label="sending ? 'Sending message' : 'Send message'"
                                 :disabled="sending"
                                 class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg text-sm font-bold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-50 transition-all shadow-md hover:shadow-lg"
                                 style="font-family: var(--font-heading);">
@@ -368,6 +462,9 @@
                                 </span>
                             </template>
                         </button>
+                        <p class="text-xs text-slate-500 mt-3 font-sans">
+                            We use your details only to reply to your enquiry. See our <a href="{{ route('legal.privacy-policy') }}" class="text-blue-700 hover:underline">Privacy Policy</a>.
+                        </p>
                     </div>
                 </form>
             </div>

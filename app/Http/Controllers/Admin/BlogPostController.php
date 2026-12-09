@@ -135,12 +135,23 @@ class BlogPostController extends Controller
         return redirect()->route('admin.blog.index')->with('success', 'Post deleted.');
     }
 
+    public function uploadImage(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|image|mimes:jpeg,jpg,png,webp,gif|max:5120',
+        ]);
+
+        $path = $this->storeCoverImage($request->file('file'), 'img_');
+
+        return response()->json(['location' => url('/blog-cover/' . ltrim($path, '/'))]);
+    }
+
     /**
      * Store cover image with Flysystem fallback for older shared-hosting setups.
      */
-    private function storeCoverImage(\Illuminate\Http\UploadedFile $file): string
+    private function storeCoverImage(\Illuminate\Http\UploadedFile $file, string $prefix = 'cover_'): string
     {
-        $filename = 'blog/' . uniqid('cover_') . '.' . $file->getClientOriginalExtension();
+        $filename = 'blog/' . uniqid($prefix) . '.' . ($file->extension() ?: 'jpg');
 
         try {
             return $file->storeAs('blog', basename($filename), 'public');

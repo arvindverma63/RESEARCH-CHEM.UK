@@ -10,7 +10,8 @@ use Carbon\CarbonInterface;
  * Site-wide sale (e.g. "Christmas Sale, 20% off everything"), configured in Admin → Settings.
  *
  * Settings keys: sale_enabled ('1'/'0'), sale_name, sale_percent (1-90), sale_starts_at and
- * sale_ends_at (stored as 'Y-m-d H:i' in the app timezone), sale_theme ('1' = festive snow/banner).
+ * sale_ends_at (stored as 'Y-m-d H:i' in the app timezone), sale_theme ('1' = festive snow/banner),
+ * sale_stack ('1' = multi-buy discounts still apply on top of the sale; '0' = sale replaces them).
  *
  * The sale price of a unit is round(price * (100 - percent) / 100). The cart JS (resources/js/app.js)
  * uses the same rounding, so the totals shown in the browser match the ones the server charges.
@@ -56,6 +57,7 @@ class SaleService
             'starts_at' => $parse(Setting::get('sale_starts_at')),
             'ends_at' => $parse(Setting::get('sale_ends_at')),
             'theme' => Setting::get('sale_theme', '1') === '1',
+            'stack' => Setting::get('sale_stack', '1') === '1',
         ];
     }
 
@@ -87,6 +89,12 @@ class SaleService
     public static function activePercent(): int
     {
         return self::isActive() ? self::config()['percent'] : 0;
+    }
+
+    /** Whether multi-buy discounts apply right now: always outside a sale, during one only if it stacks. */
+    public static function multibuyAllowed(): bool
+    {
+        return ! self::isActive() || self::config()['stack'];
     }
 
     /** Unit price after the active sale, in pence. */
@@ -152,6 +160,7 @@ class SaleService
             'endsAt' => $c['ends_at']?->getTimestampMs(),
             'serverNow' => now()->getTimestampMs(),
             'theme' => $c['theme'],
+            'stack' => $c['stack'],
         ];
     }
 }

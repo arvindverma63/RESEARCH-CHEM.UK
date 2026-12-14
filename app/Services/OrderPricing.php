@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Schema;
  *   1. unit price from the catalogue (pen-kit bundles: the matching tier price)
  *   2. site-wide sale (SaleService) per unit
  *   3. multi-buy on the sale-priced amount: SARMs 3+ = 10%, 6+ = 20%; other items 5+ = 10%, 10+ = 20%
+ *      (skipped while a sale runs if the admin turned off "stack with multi-buy")
  *   4. delivery £6.50, free from £50 after discounts
  */
 class OrderPricing
@@ -67,8 +68,9 @@ class OrderPricing
         if ($sale > 0) {
             $discounts[] = ['name' => "{$saleName} ({$percent}% off)", 'amount' => $sale];
         }
-        $vialPct = $groups['other']['qty'] >= 10 ? 20 : ($groups['other']['qty'] >= 5 ? 10 : 0);
-        $sarmsPct = $groups['sarms']['qty'] >= 6 ? 20 : ($groups['sarms']['qty'] >= 3 ? 10 : 0);
+        $multibuy = SaleService::multibuyAllowed();
+        $vialPct = ! $multibuy ? 0 : ($groups['other']['qty'] >= 10 ? 20 : ($groups['other']['qty'] >= 5 ? 10 : 0));
+        $sarmsPct = ! $multibuy ? 0 : ($groups['sarms']['qty'] >= 6 ? 20 : ($groups['sarms']['qty'] >= 3 ? 10 : 0));
         if ($vialPct && ($d = intdiv($groups['other']['net'] * $vialPct + 50, 100)) > 0) {
             $discounts[] = ['name' => "Peptides Multi-buy ({$vialPct}% discount)", 'amount' => $d];
         }

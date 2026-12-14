@@ -525,6 +525,16 @@
             @endif
 
             <label class="flex items-start gap-3 p-3.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50">
+                <input type="hidden" name="sale_stack" value="0">
+                <input type="checkbox" name="sale_stack" value="1" class="mt-0.5 rounded text-blue-600 focus:ring-blue-500"
+                       @checked(old('sale_stack', $sale['stack'] ? '1' : '0') === '1')>
+                <span>
+                    <span class="block text-xs font-bold text-slate-900 font-heading">Keep multi-buy discounts during the sale</span>
+                    <span class="block text-[11px] text-slate-500">On: the SARMs (3+/6+) and peptide (5+/10+) multi-buy discounts still apply, worked out on the sale prices. Off: while the sale is live, the sale discount replaces them. Outside the sale, multi-buy always applies.</span>
+                </span>
+            </label>
+
+            <label class="flex items-start gap-3 p-3.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50">
                 <input type="hidden" name="sale_theme" value="0">
                 <input type="checkbox" name="sale_theme" value="1" class="mt-0.5 rounded text-blue-600 focus:ring-blue-500"
                        @checked(old('sale_theme', $sale['theme'] ? '1' : '0') === '1')>

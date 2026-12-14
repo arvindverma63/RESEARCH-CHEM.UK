@@ -224,7 +224,7 @@ class SettingController extends Controller
     }
 
     /**
-     * Save the site-wide sale (name, percent, date range, festive theme).
+     * Save the site-wide sale (name, percent, date range, festive theme, stacking with multi-buy).
      * Dates come from datetime-local inputs and are stored as 'Y-m-d H:i' in the app timezone.
      */
     public function updateSale(Request $request)
@@ -236,6 +236,7 @@ class SettingController extends Controller
             'sale_starts_at' => ['nullable', 'date'],
             'sale_ends_at' => ['nullable', 'date', 'after:sale_starts_at'],
             'sale_theme' => ['required', Rule::in(['0', '1'])],
+            'sale_stack' => ['required', Rule::in(['0', '1'])],
             'sale_tz' => ['nullable', 'string', 'max:64'],
         ], [
             'sale_name.required' => 'Please give the sale a name, e.g. "Christmas Sale".',
@@ -245,9 +246,14 @@ class SettingController extends Controller
 
         // The inputs are typed in the admin's browser timezone (sale_tz); store them in the app timezone.
         $appTz = config('app.timezone');
-        $inputTz = in_array($validated['sale_tz'] ?? '', \DateTimeZone::listIdentifiers(), true)
-            ? $validated['sale_tz']
-            : $appTz;
+        // Accept every name PHP knows, including legacy aliases: Chrome in India reports "Asia/Calcutta",
+        // which DateTimeZone::listIdentifiers() leaves out. Rejecting it made each save read IST input as
+        // UTC, so the times moved 5h30 later on every save.
+        $inputTz = $appTz;
+        $tzName = trim((string) ($validated['sale_tz'] ?? ''));
+        if ($tzName !== '' && in_array($tzName, \DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC), true)) {
+            $inputTz = $tzName;
+        }
         $fmt = fn ($v) => filled($v) ? Carbon::parse($v, $inputTz)->setTimezone($appTz)->format('Y-m-d H:i') : '';
 
         Setting::setMany([
@@ -257,6 +263,7 @@ class SettingController extends Controller
             'sale_starts_at' => $fmt($validated['sale_starts_at'] ?? null),
             'sale_ends_at' => $fmt($validated['sale_ends_at'] ?? null),
             'sale_theme' => $validated['sale_theme'],
+            'sale_stack' => $validated['sale_stack'],
         ]);
         SaleService::flush();
 

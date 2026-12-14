@@ -145,12 +145,19 @@ Alpine.store('cart', {
         return this.vialItems().reduce((s, i) => s + (this.salePrice(i.price) * (Number(i.quantity) || 1)), 0);
     },
 
+    // Multi-buy applies outside a sale, and during one unless the admin set it not to stack.
+    multibuyOn() {
+        return !saleIsActive() || SALE.stack !== false;
+    },
+
     sarmsPct() {
+        if (!this.multibuyOn()) return 0;
         const q = this.sarmsQty();
         return q >= 6 ? 20 : q >= 3 ? 10 : 0;
     },
 
     vialPct() {
+        if (!this.multibuyOn()) return 0;
         const q = this.vialQty();
         return q >= 10 ? 20 : q >= 5 ? 10 : 0;
     },
